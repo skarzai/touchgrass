@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zen — Top Half Options</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #050E0A;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      padding: 40px 20px 80px;
+      color: #fff;
+    }
+    h1 { text-align: center; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { text-align: center; font-size: 13px; color: #6B7280; margin-bottom: 44px; }
+    .options { display: flex; flex-direction: column; gap: 56px; max-width: 380px; margin: 0 auto; }
+    .option-tag { font-size: 10px; font-weight: 700; color: #34D399; letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase; }
+    .phone { background: #071610; border-radius: 28px; padding: 32px 16px; border: 1px solid rgba(255,255,255,0.04); }
+
+    /* Shared typography (Option 2 — Meditation Light) */
+    .eyebrow {
+      font-size: 10px; font-weight: 300; color: #A78BFA;
+      letter-spacing: 6px; text-transform: uppercase;
+      margin-bottom: 10px; opacity: 0.7; text-align: center;
+    }
+    .headline { font-size: 26px; font-weight: 200; color: #fff; letter-spacing: -0.5px; text-align: center; margin-bottom: 32px; }
+    .timer-num { font-size: 68px; font-weight: 100; color: #fff; letter-spacing: -3px; line-height: 1; }
+    .timer-lbl { font-size: 9px; font-weight: 300; color: #A78BFA; letter-spacing: 4px; margin-top: 10px; opacity: 0.6; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION A — Current
+       ═══════════════════════════════════════════════════ */
+    .card-a .mascot-wrap {
+      width: 180px; height: 180px; margin: 0 auto 20px;
+      background: radial-gradient(circle, rgba(52,211,153,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-a .mascot { font-size: 90px; }
+    .card-a .timer-ring {
+      width: 260px; height: 260px; margin: 20px auto 0;
+      border: 4px solid #34D399;
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION B — Mascot inside the ring
+       ═══════════════════════════════════════════════════ */
+    .card-b .combined {
+      width: 300px; height: 300px; margin: 30px auto 0;
+      position: relative;
+    }
+    .card-b .ring {
+      position: absolute; inset: 0;
+      border: 3px solid #34D399;
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+    .card-b .ring-inner {
+      position: absolute; inset: 8px;
+      border: 1.5px solid rgba(52,211,153,0.25);
+      border-radius: 50%;
+    }
+    .card-b .inner-content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .card-b .mascot-mini { font-size: 70px; margin-bottom: 4px; }
+    .card-b .timer-num { font-size: 52px; letter-spacing: -2px; }
+    .card-b .timer-lbl { font-size: 8px; letter-spacing: 3px; margin-top: 6px; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION C — Floating mascot, no chrome (maximum zen)
+       ═══════════════════════════════════════════════════ */
+    .card-c .mascot-float {
+      font-size: 110px; text-align: center; margin: 0 0 24px;
+      filter: drop-shadow(0 0 24px rgba(52,211,153,0.25));
+    }
+    .card-c .timer-minimal {
+      text-align: center; margin-top: 28px;
+      padding: 32px 0;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .card-c .timer-num { font-size: 84px; letter-spacing: -4px; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION D — Glowing aura (soft, atmospheric)
+       ═══════════════════════════════════════════════════ */
+    .card-d .aura {
+      width: 200px; height: 200px; margin: 10px auto 16px;
+      background:
+        radial-gradient(circle, rgba(167,139,250,0.15) 0%, transparent 40%),
+        radial-gradient(circle, rgba(52,211,153,0.1) 20%, transparent 60%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      filter: blur(0.3px);
+    }
+    .card-d .mascot { font-size: 100px; filter: drop-shadow(0 0 18px rgba(52,211,153,0.5)); }
+    .card-d .timer-ring-d {
+      width: 240px; height: 240px; margin: 28px auto 0;
+      position: relative;
+    }
+    .card-d .timer-ring-d::before {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid rgba(52,211,153,0.35);
+      border-radius: 50%;
+    }
+    .card-d .timer-ring-d::after {
+      content: '';
+      position: absolute; inset: 12px;
+      border: 1px solid rgba(167,139,250,0.2);
+      border-radius: 50%;
+    }
+    .card-d .timer-inner-d {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION E — Gradient ring (premium / polished)
+       ═══════════════════════════════════════════════════ */
+    .card-e .mascot-small {
+      width: 100px; height: 100px; margin: 0 auto 8px;
+      font-size: 60px; text-align: center;
+      background: radial-gradient(circle, rgba(52,211,153,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-e .timer-grad {
+      width: 280px; height: 280px; margin: 24px auto 0;
+      position: relative; border-radius: 50%;
+      background: conic-gradient(from 0deg, #34D399, #38BDF8, #A78BFA, #34D399);
+      padding: 3px;
+    }
+    .card-e .timer-grad-inner {
+      width: 100%; height: 100%; background: #071610;
+      border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION F — Split (mascot left, timer right, horizontal)
+       ═══════════════════════════════════════════════════ */
+    .card-f .horizontal {
+      display: flex; align-items: center; justify-content: space-around;
+      padding: 20px 0 30px;
+      gap: 20px;
+    }
+    .card-f .mascot-left {
+      font-size: 70px;
+      filter: drop-shadow(0 0 12px rgba(52,211,153,0.3));
+    }
+    .card-f .timer-right {
+      text-align: right;
+    }
+    .card-f .timer-num { font-size: 54px; letter-spacing: -2px; }
+    .card-f .timer-lbl { text-align: right; }
+    .card-f .headline-small { font-size: 20px; font-weight: 200; text-align: center; margin-bottom: 8px; }
+    .card-f .progress-bar {
+      width: 80%; margin: 20px auto 0;
+      height: 2px; background: rgba(255,255,255,0.08);
+      border-radius: 1px; overflow: hidden;
+    }
+    .card-f .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #34D399, #38BDF8);
+    }
+  </style>
+</head>
+<body>
+  <h1>Zen — Top Half Options</h1>
+  <p class="subtitle">Mascot area + title + timer ring</p>
+
+  <div class="options">
+
+    <!-- A: Current -->
+    <div>
+      <div class="option-tag">Option A — Current</div>
+      <div class="phone card-a">
+        <div class="mascot-wrap"><span class="mascot">🧘</span></div>
+        <div class="eyebrow">ZEN SANCTUARY</div>
+        <div class="headline">Enter Deep Focus</div>
+        <div class="timer-ring">
+          <div class="timer-num">30:00</div>
+          <div class="timer-lbl">REMAINING</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B: Mascot inside timer -->
+    <div>
+      <div class="option-tag">Option B — Mascot inside the ring</div>
+      <div class="phone card-b">
+        <div class="eyebrow">ZEN SANCTUARY</div>
+        <div class="headline">Enter Deep Focus</div>
+        <div class="combined">
+          <div class="ring"></div>
+          <div class="ring-inner"></div>
+          <div class="inner-content">
+            <span class="mascot-mini">🧘</span>
+            <div class="timer-num">30:00</div>
+            <div class="timer-lbl">REMAINING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C: Floating mascot, minimal -->
+    <div>
+      <div class="option-tag">Option C — Floating (maximum zen)</div>
+      <div class="phone card-c">
+        <div class="mascot-float">🧘</div>
+        <div class="eyebrow">ZEN SANCTUARY</div>
+        <div class="headline">Enter Deep Focus</div>
+        <div class="timer-minimal">
+          <div class="timer-num">30:00</div>
+          <div class="timer-lbl">REMAINING</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- D: Glowing aura -->
+    <div>
+      <div class="option-tag">Option D — Glowing aura</div>
+      <div class="phone card-d">
+        <div class="aura"><span class="mascot">🧘</span></div>
+        <div class="eyebrow">ZEN SANCTUARY</div>
+        <div class="headline">Enter Deep Focus</div>
+        <div class="timer-ring-d">
+          <div class="timer-inner-d">
+            <div class="timer-num">30:00</div>
+            <div class="timer-lbl">REMAINING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- E: Gradient ring -->
+    <div>
+      <div class="option-tag">Option E — Gradient ring (premium)</div>
+      <div class="phone card-e">
+        <div class="eyebrow">ZEN SANCTUARY</div>
+        <div class="headline">Enter Deep Focus</div>
+        <div class="mascot-small">🧘</div>
+        <div class="timer-grad">
+          <div class="timer-grad-inner">
+            <div class="timer-num">30:00</div>
+            <div class="timer-lbl">REMAINING</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- F: Horizontal split -->
+    <div>
+      <div class="option-tag">Option F — Horizontal split</div>
+      <div class="phone card-f">
+        <div class="eyebrow">ZEN SANCTUARY</div>
+        <div class="headline-small">Enter Deep Focus</div>
+        <div class="horizontal">
+          <span class="mascot-left">🧘</span>
+          <div class="timer-right">
+            <div class="timer-num">30:00</div>
+            <div class="timer-lbl">REMAINING</div>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

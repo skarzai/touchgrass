@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chart &amp; Stats Options</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0F1A15;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .cards-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: 100%;
+    }
+
+    .card {
+      background: #1A2B23;
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .option-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #34D399;
+      margin-bottom: 16px;
+    }
+
+    /* ── SHARED PILL ROW ── */
+    .pills-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .pill {
+      flex: 1;
+      background: #1E3A2F;
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .pill-val {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .pill-val.red   { color: #F87171; }
+    .pill-val.green { color: #34D399; }
+
+    .pill-lbl {
+      font-size: 10px;
+      font-weight: 500;
+      color: #9CA3AF;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* ── SHARED CHART WRAPPER ── */
+    .chart-wrap {
+      background: #1A2B23;
+      border-radius: 12px;
+      padding: 16px 10px 8px;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: #9CA3AF;
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .legend-dash {
+      width: 14px;
+      height: 2px;
+      border-top: 2px dashed #FBBF24;
+    }
+
+    /* ── OPTION C RINGS ── */
+    .rings-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      justify-content: space-between;
+    }
+
+    .ring-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .ring-lbl-below {
+      font-size: 9px;
+      color: #9CA3AF;
+      text-align: center;
+    }
+
+    /* ── OPTION D ── */
+    .pill-d1 { background: rgba(52,211,153,0.08); }
+    .pill-d2 { background: rgba(52,211,153,0.12); }
+    .pill-d3 { background: #1E3A2F; }
+
+    .chart-note {
+      font-size: 12px;
+      color: #9CA3AF;
+      font-style: italic;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    /* ── OPTION E PILLS ── */
+    .pill-e {
+      background: #1E3A2F;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 14px 8px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Chart &amp; Stats Options</h1>
+
+<div class="cards-wrap">
+
+  <!-- ══════════════════════════════════════════
+       OPTION A — Softer Gradients
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="option-label">Option A — Softer Gradients</div>
+
+    <div class="pills-row">
+      <div class="pill">
+        <span class="pill-val">64</span>
+        <span class="pill-lbl">pickups/day</span>
+      </div>
+      <div class="pill">
+        <span class="pill-val red">0%</span>
+        <span class="pill-lbl">under goal</span>
+      </div>
+      <div class="pill">
+        <span class="pill-val">43h 1m</span>
+        <span class="pill-lbl">total time</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <!--
+        Data: [7.1, 7.4, 7.7, 4.5, 5.7, 5.7, 4.9]
+        Max: 9  Goal: 2.5
+        SVG: 260 x 140
+        Chart height (bars): 110px (y=8 to y=118), day labels below at y=134
+        barY    = 8 + (1 - val/9) * 110
+        barH    = (val/9) * 110
+        goalY   = 8 + (1 - 2.5/9) * 110  = 8 + 0.7222*110 = 8+79.4 = 87.4
+        barW = 30, spacing = (260-7*30)/8 = (260-210)/8 = 6.25 => use 6
+        xStart = (260 - (7*30 + 6*6)) / 2  = (260 - 246)/2 = 7
+        barX[i] = 7 + i*(30+6)
+      -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148" style="display:block;margin:0 auto;overflow:visible;">
+        <defs>
+          <!-- Per-bar gradient: bottom #F87171, top #FBBF24 -->
+          <linearGradient id="barGradA" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#F87171"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+          <clipPath id="barA0"><rect x="7"   y="21.8" width="30" height="96.2" rx="8"/></clipPath>
+          <clipPath id="barA1"><rect x="43"  y="18.5" width="30" height="99.5" rx="8"/></clipPath>
+          <clipPath id="barA2"><rect x="79"  y="15.3" width="30" height="102.7" rx="8"/></clipPath>
+          <clipPath id="barA3"><rect x="115" y="63.0" width="30" height="55.0" rx="8"/></clipPath>
+          <clipPath id="barA4"><rect x="151" y="49.1" width="30" height="68.9" rx="8"/></clipPath>
+          <clipPath id="barA5"><rect x="187" y="49.1" width="30" height="68.9" rx="8"/></clipPath>
+          <clipPath id="barA6"><rect x="223" y="58.1" width="30" height="59.9" rx="8"/></clipPath>
+        </defs>
+
+        <!-- Goal band: rgba(251,191,36,0.05) below goal line -->
+        <rect x="0" y="87.4" width="260" height="30.6" fill="rgba(251,191,36,0.05)"/>
+
+        <!-- Bars with gradient, top-rounded via rx on the rect itself -->
+        <!-- Bar 0: val=7.1 barH=86.8 barY=21.2 -->
+        <rect x="7"   y="21.2" width="30" height="96.8" rx="8" ry="8" fill="url(#barGradA)" clip-path="url(#barA0)"/>
+        <rect x="7"   y="21.2" width="30" height="96.8" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bar 1: val=7.4 barH=90.4 barY=17.6 -->
+        <rect x="43"  y="17.6" width="30" height="100.4" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bar 2: val=7.7 barH=94.1 barY=13.9 -->
+        <rect x="79"  y="13.9" width="30" height="104.1" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bar 3: val=4.5 barH=55.0 barY=63.0 -->
+        <rect x="115" y="63.0" width="30" height="55.0" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bar 4: val=5.7 barH=69.7 barY=48.3 -->
+        <rect x="151" y="48.3" width="30" height="69.7" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bar 5: val=5.7 -->
+        <rect x="187" y="48.3" width="30" height="69.7" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bar 6: val=4.9 barH=59.9 barY=58.1 -->
+        <rect x="223" y="58.1" width="30" height="59.9" rx="8" ry="8" fill="url(#barGradA)"/>
+
+        <!-- Bottom baseline -->
+        <line x1="0" y1="118" x2="260" y2="118" stroke="#2A4035" stroke-width="1"/>
+
+        <!-- Goal dashed line at goalY=87.4 -->
+        <line x1="0" y1="87.4" x2="260" y2="87.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+        <!-- Day labels -->
+        <text x="22"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">F</text>
+        <text x="58"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="94"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="130" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">M</text>
+        <text x="166" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+        <text x="202" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">W</text>
+        <text x="238" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+      </svg>
+
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#34D399;"></div>Under</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#F87171;"></div>Over</div>
+        <div class="legend-item"><div class="legend-dash"></div>Goal</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       OPTION B — Minimal Line Chart
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="option-label">Option B — Minimal Line Chart</div>
+
+    <div class="pills-row">
+      <div class="pill">
+        <span class="pill-val">64</span>
+        <span class="pill-lbl">pickups/day</span>
+      </div>
+      <div class="pill">
+        <span class="pill-val red">0%</span>
+        <span class="pill-lbl">under goal</span>
+      </div>
+      <div class="pill">
+        <span class="pill-val">43h 1m</span>
+        <span class="pill-lbl">total time</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <!--
+        SVG 260x148
+        Chart area: y=8 to y=118  (height=110)
+        pointX[i] = i * (260/6)   (0-indexed, 0 to 6)
+        pointY[i] = 8 + (1 - val/9)*110
+        i=0 x=0    val=7.1 y= 8 + 0.2111*110 = 8+23.2 = 31.2
+        i=1 x=43.3 val=7.4 y= 8 + 0.1778*110 = 8+19.6 = 27.6
+        i=2 x=86.7 val=7.7 y= 8 + 0.1444*110 = 8+15.9 = 23.9
+        i=3 x=130  val=4.5 y= 8 + 0.5*110    = 8+55   = 63.0
+        i=4 x=173.3 val=5.7 y=8 + 0.3667*110 = 8+40.3 = 48.3
+        i=5 x=216.7 val=5.7 y= 48.3
+        i=6 x=260  val=4.9 y= 8 + 0.4556*110 = 8+50.1 = 58.1
+        goalY = 87.4
+        Smooth cubic bezier path — using simplified catmull-rom approach
+      -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148" style="display:block;margin:0 auto;overflow:visible;">
+        <defs>
+          <linearGradient id="areaGradB" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F87171" stop-opacity="0.30"/>
+            <stop offset="100%" stop-color="#F87171" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="chartAreaB">
+            <rect x="0" y="0" width="260" height="118"/>
+          </clipPath>
+        </defs>
+
+        <!-- Goal shaded band: 0 to goalY (below the goal means better — here goal is low so band is from bottom to goal line) -->
+        <!-- Green band: from goalY to bottom (118), meaning "under goal" zone -->
+        <rect x="0" y="87.4" width="260" height="30.6" fill="rgba(52,211,153,0.08)"/>
+        <line x1="0" y1="87.4" x2="260" y2="87.4" stroke="#34D399" stroke-width="1" stroke-opacity="0.3"/>
+
+        <!-- Filled area under line -->
+        <path d="
+          M0,31.2
+          C7.2,31.2 36.1,21.6 43.3,27.6
+          C50.5,33.6 79.5,24.3 86.7,23.9
+          C93.8,23.5 122.9,68.5 130,63.0
+          C137.1,57.5 166.1,42.3 173.3,48.3
+          C180.5,54.3 209.5,48.9 216.7,48.3
+          C223.9,47.7 252.8,59.5 260,58.1
+          L260,118 L0,118 Z
+        " fill="url(#areaGradB)" clip-path="url(#chartAreaB)"/>
+
+        <!-- Line -->
+        <path d="
+          M0,31.2
+          C7.2,31.2 36.1,21.6 43.3,27.6
+          C50.5,33.6 79.5,24.3 86.7,23.9
+          C93.8,23.5 122.9,68.5 130,63.0
+          C137.1,57.5 166.1,42.3 173.3,48.3
+          C180.5,54.3 209.5,48.9 216.7,48.3
+          C223.9,47.7 252.8,59.5 260,58.1
+        " fill="none" stroke="#F87171" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+        <!-- Goal dashed line -->
+        <line x1="0" y1="87.4" x2="260" y2="87.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+        <!-- Data point dots -->
+        <circle cx="0"     cy="31.2" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+        <circle cx="43.3"  cy="27.6" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+        <circle cx="86.7"  cy="23.9" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+        <circle cx="130"   cy="63.0" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+        <circle cx="173.3" cy="48.3" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+        <circle cx="216.7" cy="48.3" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+        <circle cx="260"   cy="58.1" r="4" fill="#F87171" stroke="white" stroke-width="2"/>
+
+        <!-- Bottom baseline -->
+        <line x1="0" y1="118" x2="260" y2="118" stroke="#2A4035" stroke-width="1"/>
+
+        <!-- Day labels -->
+        <text x="0"     y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">F</text>
+        <text x="43.3"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="86.7"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="130"   y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">M</text>
+        <text x="173.3" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+        <text x="216.7" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">W</text>
+        <text x="260"   y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+      </svg>
+
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#34D399;"></div>Under</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#F87171;"></div>Over</div>
+        <div class="legend-item"><div class="legend-dash"></div>Goal</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       OPTION C — Ring Stats + Slim Bars
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="option-label">Option C — Ring Stats + Slim Bars</div>
+
+    <div class="rings-row">
+      <!-- Ring 1: pickups/day — 64% in blue -->
+      <div class="ring-item">
+        <svg width="70" height="70" viewBox="0 0 70 70">
+          <circle cx="35" cy="35" r="28" fill="none" stroke="#1E3A2F" stroke-width="4"/>
+          <!--
+            circumference = 2*PI*28 = 175.93
+            fill fraction: 64/100 = 0.64
+            dasharray: 175.93 * 0.64 = 112.6, then gap to 175.93
+            offset: start at top => rotate -90deg
+          -->
+          <circle cx="35" cy="35" r="28" fill="none" stroke="#3B82F6" stroke-width="4"
+            stroke-dasharray="112.6 175.93"
+            stroke-dashoffset="0"
+            stroke-linecap="round"
+            transform="rotate(-90 35 35)"/>
+          <text x="35" y="38" text-anchor="middle" font-family="-apple-system,sans-serif"
+            font-size="16" font-weight="800" fill="white">64</text>
+        </svg>
+        <span class="ring-lbl-below">pickups/day</span>
+      </div>
+
+      <!-- Ring 2: under goal — 0% in red -->
+      <div class="ring-item">
+        <svg width="70" height="70" viewBox="0 0 70 70">
+          <circle cx="35" cy="35" r="28" fill="none" stroke="#1E3A2F" stroke-width="4"/>
+          <!-- 0% fill — just show the track -->
+          <circle cx="35" cy="35" r="28" fill="none" stroke="#F87171" stroke-width="4"
+            stroke-dasharray="0 175.93"
+            stroke-linecap="round"
+            transform="rotate(-90 35 35)"/>
+          <text x="35" y="38" text-anchor="middle" font-family="-apple-system,sans-serif"
+            font-size="16" font-weight="800" fill="#F87171">0%</text>
+        </svg>
+        <span class="ring-lbl-below">under goal</span>
+      </div>
+
+      <!-- Ring 3: total — 60% in purple -->
+      <div class="ring-item">
+        <svg width="70" height="70" viewBox="0 0 70 70">
+          <circle cx="35" cy="35" r="28" fill="none" stroke="#1E3A2F" stroke-width="4"/>
+          <!-- 60% fill = 175.93*0.6 = 105.56 -->
+          <circle cx="35" cy="35" r="28" fill="none" stroke="#A78BFA" stroke-width="4"
+            stroke-dasharray="105.56 175.93"
+            stroke-linecap="round"
+            transform="rotate(-90 35 35)"/>
+          <text x="35" y="38" text-anchor="middle" font-family="-apple-system,sans-serif"
+            font-size="16" font-weight="800" fill="white">43h</text>
+        </svg>
+        <span class="ring-lbl-below">total</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <!--
+        Slim bars: width=16, barW+gap = 260/7 = 37.1 => barX[i] = i*37.1 + (37.1-16)/2 = i*37.1 + 10.6
+        i=0 x=10.6  val=7.1 barH=86.8 barY=21.2
+        i=1 x=47.7  val=7.4 barH=90.4 barY=17.6
+        i=2 x=84.9  val=7.7 barH=94.1 barY=13.9
+        i=3 x=122.0 val=4.5 barH=55.0 barY=63.0
+        i=4 x=159.1 val=5.7 barH=69.7 barY=48.3
+        i=5 x=196.2 val=5.7 barH=69.7 barY=48.3
+        i=6 x=233.4 val=4.9 barH=59.9 barY=58.1
+        goalY=87.4
+      -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148" style="display:block;margin:0 auto;overflow:visible;">
+        <defs>
+          <linearGradient id="barGradC" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#F87171"/>
+            <stop offset="100%" stop-color="#FBBF24"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Goal band -->
+        <rect x="0" y="87.4" width="260" height="30.6" fill="rgba(251,191,36,0.05)"/>
+
+        <!-- Slim bars -->
+        <rect x="10.6"  y="21.2" width="16" height="96.8" rx="8" fill="url(#barGradC)"/>
+        <rect x="47.7"  y="17.6" width="16" height="100.4" rx="8" fill="url(#barGradC)"/>
+        <rect x="84.9"  y="13.9" width="16" height="104.1" rx="8" fill="url(#barGradC)"/>
+        <rect x="122.0" y="63.0" width="16" height="55.0" rx="8" fill="url(#barGradC)"/>
+        <rect x="159.1" y="48.3" width="16" height="69.7" rx="8" fill="url(#barGradC)"/>
+        <rect x="196.2" y="48.3" width="16" height="69.7" rx="8" fill="url(#barGradC)"/>
+        <rect x="233.4" y="58.1" width="16" height="59.9" rx="8" fill="url(#barGradC)"/>
+
+        <!-- Bottom baseline -->
+        <line x1="0" y1="118" x2="260" y2="118" stroke="#2A4035" stroke-width="1"/>
+
+        <!-- Goal dashed line -->
+        <line x1="0" y1="87.4" x2="260" y2="87.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+        <!-- Day labels -->
+        <text x="18.6"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">F</text>
+        <text x="55.7"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="92.9"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="130.0" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">M</text>
+        <text x="167.1" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+        <text x="204.2" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">W</text>
+        <text x="241.4" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+      </svg>
+
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#34D399;"></div>Under</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#F87171;"></div>Over</div>
+        <div class="legend-item"><div class="legend-dash"></div>Goal</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       OPTION D — Encouraging Reframe
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="option-label">Option D — Encouraging Reframe</div>
+
+    <div class="pills-row">
+      <div class="pill pill-d1">
+        <span class="pill-val green" style="font-size:13px; display:flex; align-items:center; gap:3px;">
+          <span style="color:#FBBF24; font-size:12px;">&#9733;</span>4h 30m
+        </span>
+        <span class="pill-lbl">best day</span>
+      </div>
+      <div class="pill pill-d2">
+        <span class="pill-val green">&#8595; 23%</span>
+        <span class="pill-lbl">improving</span>
+      </div>
+      <div class="pill pill-d3">
+        <span class="pill-val">43h 1m</span>
+        <span class="pill-lbl">this week</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <!--
+        Color by value vs goal (2.5h):
+        All values [7.1,7.4,7.7,4.5,5.7,5.7,4.9] are > 2.5 => all gray (over goal)
+        BUT Monday (4.5) is the best day => color it green to highlight
+        Using muted approach: gray bars for over-goal, emphasis on best/lowest
+        Best day = Monday (index 3, val=4.5)
+        barW=30, positions same as Option A
+      -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148" style="display:block;margin:0 auto;overflow:visible;">
+        <defs>
+          <!-- Gradient for best day bar -->
+          <linearGradient id="barGradDGreen" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#34D399"/>
+            <stop offset="100%" stop-color="#6EE7B7"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Goal band -->
+        <rect x="0" y="87.4" width="260" height="30.6" fill="rgba(52,211,153,0.05)"/>
+
+        <!-- Gray (muted) over-goal bars -->
+        <rect x="7"   y="21.2" width="30" height="96.8" rx="8" fill="#9CA3AF" fill-opacity="0.55"/>
+        <rect x="43"  y="17.6" width="30" height="100.4" rx="8" fill="#9CA3AF" fill-opacity="0.55"/>
+        <rect x="79"  y="13.9" width="30" height="104.1" rx="8" fill="#9CA3AF" fill-opacity="0.55"/>
+        <!-- Monday best day — green highlight -->
+        <rect x="115" y="63.0" width="30" height="55.0" rx="8" fill="url(#barGradDGreen)"/>
+        <!-- Remaining over-goal bars -->
+        <rect x="151" y="48.3" width="30" height="69.7" rx="8" fill="#9CA3AF" fill-opacity="0.55"/>
+        <rect x="187" y="48.3" width="30" height="69.7" rx="8" fill="#9CA3AF" fill-opacity="0.55"/>
+        <rect x="223" y="58.1" width="30" height="59.9" rx="8" fill="#9CA3AF" fill-opacity="0.55"/>
+
+        <!-- Bottom baseline -->
+        <line x1="0" y1="118" x2="260" y2="118" stroke="#2A4035" stroke-width="1"/>
+
+        <!-- Goal dashed line -->
+        <line x1="0" y1="87.4" x2="260" y2="87.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+        <!-- Best day star above Monday bar -->
+        <text x="130" y="57" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="11" fill="#FBBF24">&#9733;</text>
+
+        <!-- Day labels -->
+        <text x="22"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">F</text>
+        <text x="58"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="94"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="130" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#34D399">M</text>
+        <text x="166" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+        <text x="202" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">W</text>
+        <text x="238" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+      </svg>
+
+      <p class="chart-note">Monday was your best day this week &#10024;</p>
+
+      <div class="chart-legend" style="margin-top:10px;">
+        <div class="legend-item"><div class="legend-dot" style="background:#34D399;"></div>Best</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#9CA3AF; opacity:0.7;"></div>Over</div>
+        <div class="legend-item"><div class="legend-dash"></div>Goal</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       OPTION E — Keep Chart, Polish Pills
+  ══════════════════════════════════════════ -->
+  <div class="card">
+    <div class="option-label">Option E — Keep Chart, Polish Pills</div>
+
+    <div class="pills-row">
+      <div class="pill-e">
+        <span class="pill-val" style="font-size:16px;">&#128241; 64</span>
+        <span class="pill-lbl">pickups/day</span>
+      </div>
+      <div class="pill-e">
+        <span class="pill-val red" style="font-size:16px;">&#127919; 0%</span>
+        <span class="pill-lbl">under goal</span>
+      </div>
+      <div class="pill-e">
+        <span class="pill-val" style="font-size:15px;">&#9201; 43h 1m</span>
+        <span class="pill-lbl">total time</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <!--
+        Bars: warm coral #FB923C instead of red. Same bar positions as Option A (barW=30).
+        goalY = 87.4
+      -->
+      <svg xmlns="http://www.w3.org/2000/svg" width="260" height="148" viewBox="0 0 260 148" style="display:block;margin:0 auto;overflow:visible;">
+        <defs>
+          <linearGradient id="barGradE" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#FB923C"/>
+            <stop offset="100%" stop-color="#FCD34D"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Goal band -->
+        <rect x="0" y="87.4" width="260" height="30.6" fill="rgba(251,191,36,0.05)"/>
+
+        <!-- Coral bars -->
+        <rect x="7"   y="21.2" width="30" height="96.8" rx="8" fill="url(#barGradE)"/>
+        <rect x="43"  y="17.6" width="30" height="100.4" rx="8" fill="url(#barGradE)"/>
+        <rect x="79"  y="13.9" width="30" height="104.1" rx="8" fill="url(#barGradE)"/>
+        <rect x="115" y="63.0" width="30" height="55.0" rx="8" fill="url(#barGradE)"/>
+        <rect x="151" y="48.3" width="30" height="69.7" rx="8" fill="url(#barGradE)"/>
+        <rect x="187" y="48.3" width="30" height="69.7" rx="8" fill="url(#barGradE)"/>
+        <rect x="223" y="58.1" width="30" height="59.9" rx="8" fill="url(#barGradE)"/>
+
+        <!-- Bottom baseline -->
+        <line x1="0" y1="118" x2="260" y2="118" stroke="#2A4035" stroke-width="1"/>
+
+        <!-- Goal dashed line -->
+        <line x1="0" y1="87.4" x2="260" y2="87.4" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5,4"/>
+
+        <!-- Day labels -->
+        <text x="22"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">F</text>
+        <text x="58"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="94"  y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">S</text>
+        <text x="130" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">M</text>
+        <text x="166" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+        <text x="202" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">W</text>
+        <text x="238" y="136" text-anchor="middle" font-family="-apple-system,sans-serif" font-size="10" fill="#9CA3AF">T</text>
+      </svg>
+
+      <div class="chart-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#34D399;"></div>Under</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#FB923C;"></div>Over</div>
+        <div class="legend-item"><div class="legend-dash"></div>Goal</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /cards-wrap -->
+
+</body>
+</html>

@@ -1,0 +1,1040 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		07AB5B5B79591704CFFCD462 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E6099439A523FE7C0E3825A0 /* Foundation.framework */; };
+		0C80B921A6F3F58F76C31292 /* libPods-BrainRot.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-BrainRot.a */; };
+		0D5C7F123B8E57B63E4F6EA8 /* DeviceActivityReportExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 6A3B19692FCFB1C4983A9E7B /* DeviceActivityReportExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		0E8A544EF8F554C05C8F9DF7 /* TotalActivityReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 685101B84C1CC42F7C7A8063 /* TotalActivityReport.swift */; };
+		0FD3D1B9F9F557AF9BB2C536 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FBAB7DFB5E985680E7E05AA9 /* Foundation.framework */; };
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1826CFF9EAC1856565F41075 /* FocusLiveActivityWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = A45A73D91E66DD9AD8D2E122 /* FocusLiveActivityWidget.swift */; };
+		189F89EFABA1BCAB9C761D30 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 74DB6969E8616EECF6ED1AB0 /* SwiftUI.framework */; };
+		258B7187558BC1FBA95CE477 /* FocusLiveActivity.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 0B998B1654082D7C6111679B /* FocusLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		27DAF31B3DC173972E39759C /* FocusWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C2F0536F9DCC130A1042B45 /* FocusWidgetBundle.swift */; };
+		2BA9C96B2359F977B2E8B82B /* ActivityKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 952F7EFECBF97454327AFAA9 /* ActivityKit.framework */; };
+		2FBD62272161A303EA67A915 /* ScreenTimeManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 06B8F63460ACBB74EF1C02E7 /* ScreenTimeManager.m */; };
+		3F0348DF7543A176615A44A1 /* DeviceActivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 84E6E6D132804DDCC7D9AF5C /* DeviceActivity.framework */; };
+		403C222395508049B47A7CB1 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F2C630BA36E4E397807A8C07 /* WidgetKit.framework */; };
+		435347EA0C7DA079D9AE233F /* ScreenTimeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EA9C3F8CC665FD5C2E1F34D /* ScreenTimeManager.swift */; };
+		499AF31F74AE9061773274E3 /* TotalActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B6CC4BCBB29324941E9F155 /* TotalActivityView.swift */; };
+		5BF8003E2176CD5A84A1310E /* DeviceActivity.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 613C59349F8F6C9FD42EE751 /* DeviceActivity.framework */; };
+		5C696F67A09769932BB83A60 /* DeviceActivityMonitorExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 93D931A0601A8D8F0673A35D /* DeviceActivityMonitorExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		77218A6EFE5B991CB693EB7F /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FBAB7DFB5E985680E7E05AA9 /* Foundation.framework */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8AC97AF0E56941138F46E9B6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */; };
+		98831AA7F0E7FCBBAD2E7340 /* UsageTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33586A874814011F567E5E12 /* UsageTracker.swift */; };
+		9CA7A8302F44A084ACC17039 /* DeviceActivityReportExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38BDA971B561E31B559D3D3A /* DeviceActivityReportExtension.swift */; };
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* ScreenTimeReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A6B7C8D9E0F1A2 /* ScreenTimeReportView.swift */; };
+		A2B3C4D5E6F7A8B9C0D1E2F3 /* ScreenTimeReportView.m in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F6A7B8C9D0E1F2A3 /* ScreenTimeReportView.m */; };
+		A7A2F877B7B4968E075B4C68 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 34D9D92427201E4239B50068 /* SwiftUI.framework */; };
+		BBE84190C64E6A85FB5E2F7F /* ManagedSettings.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A20DE2B8698CEBC01B6893C3 /* ManagedSettings.framework */; };
+		C1D2E3F4A5B6C7D8E9F01235 /* PeriodActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1D2E3F4A5B6C7D8E9F01234 /* PeriodActivityView.swift */; };
+		C1EF13949363F669FBEACB53 /* DeviceActivityMonitorExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E02DFA8370F5AC18161750 /* DeviceActivityMonitorExtension.swift */; };
+		C2D3E4F5A6B7C8D9E0F12346 /* PeriodActivityReport.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D3E4F5A6B7C8D9E0F12345 /* PeriodActivityReport.swift */; };
+		C6A3AA54CAACE01AA40420E6 /* FocusActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E070FC275040727A336A892 /* FocusActivityAttributes.swift */; };
+		D1E2F3A4B5C6D7E8F9012346 /* ScreenTimePeriodReportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D1E2F3A4B5C6D7E8F9012345 /* ScreenTimePeriodReportView.swift */; };
+		D2E3F4A5B6C7D8E9F0123457 /* ScreenTimePeriodReportView.m in Sources */ = {isa = PBXBuildFile; fileRef = D2E3F4A5B6C7D8E9F0123456 /* ScreenTimePeriodReportView.m */; };
+		D48055EE02D3D125812E3451 /* UsageTracker.m in Sources */ = {isa = PBXBuildFile; fileRef = 7B633896FB48F875C10C72E8 /* UsageTracker.m */; };
+		E8EF43DEAF3F30A724965A29 /* LiveActivityManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE6A8B4D999F1C19A3CAB72 /* LiveActivityManager.m */; };
+		ECB6D1345307BE472B0F2C16 /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35E48719E00834C591A49A30 /* LiveActivityManager.swift */; };
+		C342C80F8F1B42D1A0DF7320 /* BootSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = E3BF8BAB20E64F2FBFBF54D9 /* BootSplash.storyboard */; };
+		B847211165EB42D085CEBA0C /* Colors.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 82217E6D8B8C42209B1207F5 /* Colors.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		7B6A32D6D1CA1E15EAC61887 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 52569D247EF2D2A208726DB5;
+			remoteInfo = DeviceActivityMonitorExtension;
+		};
+		9B22001209F66DF375A515AE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C425F1748FE0D228B6F44A3A;
+			remoteInfo = FocusLiveActivity;
+		};
+		BFB0EDB642FFD0E4EAAEB12A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F20353E3997D0A4EA082CC24;
+			remoteInfo = DeviceActivityReportExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0CAC9FA7FEA4C4DDBFB3F89D /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				5C696F67A09769932BB83A60 /* DeviceActivityMonitorExtension.appex in Embed App Extensions */,
+				0D5C7F123B8E57B63E4F6EA8 /* DeviceActivityReportExtension.appex in Embed App Extensions */,
+				258B7187558BC1FBA95CE477 /* FocusLiveActivity.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		06B8F63460ACBB74EF1C02E7 /* ScreenTimeManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = ScreenTimeManager.m; path = BrainRot/ScreenTimeManager.m; sourceTree = "<group>"; };
+		0B998B1654082D7C6111679B /* FocusLiveActivity.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FocusLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07F961A680F5B00A75B9A /* BrainRot.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BrainRot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = BrainRot/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = BrainRot/Info.plist; sourceTree = "<group>"; };
+		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = BrainRot/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		14E348DF07D1C00FBAFD33C5 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1B6CC4BCBB29324941E9F155 /* TotalActivityView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TotalActivityView.swift; sourceTree = "<group>"; };
+		2C2F0536F9DCC130A1042B45 /* FocusWidgetBundle.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FocusWidgetBundle.swift; sourceTree = "<group>"; };
+		33586A874814011F567E5E12 /* UsageTracker.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = UsageTracker.swift; path = BrainRot/UsageTracker.swift; sourceTree = "<group>"; };
+		34D9D92427201E4239B50068 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		350BC36227D3A9DED7294B87 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		35E48719E00834C591A49A30 /* LiveActivityManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BrainRot/LiveActivityManager.swift; sourceTree = "<group>"; };
+		362FD754D218830E3BA23BAF /* FocusLiveActivity.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = FocusLiveActivity.entitlements; sourceTree = "<group>"; };
+		38BDA971B561E31B559D3D3A /* DeviceActivityReportExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceActivityReportExtension.swift; sourceTree = "<group>"; };
+		3B4392A12AC88292D35C810B /* Pods-BrainRot.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BrainRot.debug.xcconfig"; path = "Target Support Files/Pods-BrainRot/Pods-BrainRot.debug.xcconfig"; sourceTree = "<group>"; };
+		3EA9C3F8CC665FD5C2E1F34D /* ScreenTimeManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScreenTimeManager.swift; path = BrainRot/ScreenTimeManager.swift; sourceTree = "<group>"; };
+		5709B34CF0A7D63546082F79 /* Pods-BrainRot.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-BrainRot.release.xcconfig"; path = "Target Support Files/Pods-BrainRot/Pods-BrainRot.release.xcconfig"; sourceTree = "<group>"; };
+		5DCACB8F33CDC322A6C60F78 /* libPods-BrainRot.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-BrainRot.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		613C59349F8F6C9FD42EE751 /* DeviceActivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DeviceActivity.framework; path = System/Library/Frameworks/DeviceActivity.framework; sourceTree = SDKROOT; };
+		685101B84C1CC42F7C7A8063 /* TotalActivityReport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TotalActivityReport.swift; sourceTree = "<group>"; };
+		6A3B19692FCFB1C4983A9E7B /* DeviceActivityReportExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DeviceActivityReportExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		74DB6969E8616EECF6ED1AB0 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = BrainRot/AppDelegate.swift; sourceTree = "<group>"; };
+		7B633896FB48F875C10C72E8 /* UsageTracker.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = UsageTracker.m; path = BrainRot/UsageTracker.m; sourceTree = "<group>"; };
+		7E070FC275040727A336A892 /* FocusActivityAttributes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FocusActivityAttributes.swift; sourceTree = "<group>"; };
+		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = BrainRot/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		84E6E6D132804DDCC7D9AF5C /* DeviceActivity.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = DeviceActivity.framework; path = System/Library/Frameworks/DeviceActivity.framework; sourceTree = SDKROOT; };
+		93D931A0601A8D8F0673A35D /* DeviceActivityMonitorExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DeviceActivityMonitorExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		952F7EFECBF97454327AFAA9 /* ActivityKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ActivityKit.framework; path = System/Library/Frameworks/ActivityKit.framework; sourceTree = SDKROOT; };
+		A20DE2B8698CEBC01B6893C3 /* ManagedSettings.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ManagedSettings.framework; path = System/Library/Frameworks/ManagedSettings.framework; sourceTree = SDKROOT; };
+		A45A73D91E66DD9AD8D2E122 /* FocusLiveActivityWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FocusLiveActivityWidget.swift; sourceTree = "<group>"; };
+		B1C2D3E4F5A6B7C8D9E0F1A2 /* ScreenTimeReportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScreenTimeReportView.swift; path = BrainRot/ScreenTimeReportView.swift; sourceTree = "<group>"; };
+		B2C3D4E5F6A7B8C9D0E1F2A3 /* ScreenTimeReportView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = ScreenTimeReportView.m; path = BrainRot/ScreenTimeReportView.m; sourceTree = "<group>"; };
+		C198CB4F33A76F864B7458A0 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C1D2E3F4A5B6C7D8E9F01234 /* PeriodActivityView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PeriodActivityView.swift; sourceTree = "<group>"; };
+		C2D3E4F5A6B7C8D9E0F12345 /* PeriodActivityReport.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PeriodActivityReport.swift; sourceTree = "<group>"; };
+		D1E2F3A4B5C6D7E8F9012345 /* ScreenTimePeriodReportView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ScreenTimePeriodReportView.swift; path = BrainRot/ScreenTimePeriodReportView.swift; sourceTree = "<group>"; };
+		D2E3F4A5B6C7D8E9F0123456 /* ScreenTimePeriodReportView.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = ScreenTimePeriodReportView.m; path = BrainRot/ScreenTimePeriodReportView.m; sourceTree = "<group>"; };
+		E13156E52F8CFD8300F9E3A8 /* BrainRot.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = BrainRot.entitlements; path = BrainRot/BrainRot.entitlements; sourceTree = "<group>"; };
+		E6099439A523FE7C0E3825A0 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		E8E02DFA8370F5AC18161750 /* DeviceActivityMonitorExtension.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeviceActivityMonitorExtension.swift; sourceTree = "<group>"; };
+		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F2C630BA36E4E397807A8C07 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		FAE6A8B4D999F1C19A3CAB72 /* LiveActivityManager.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = BrainRot/LiveActivityManager.m; sourceTree = "<group>"; };
+		FBAB7DFB5E985680E7E05AA9 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		E3BF8BAB20E64F2FBFBF54D9 /* BootSplash.storyboard */ = {isa = PBXFileReference; name = "BootSplash.storyboard"; path = "BrainRot/BootSplash.storyboard"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		82217E6D8B8C42209B1207F5 /* Colors.xcassets */ = {isa = PBXFileReference; name = "Colors.xcassets"; path = "BrainRot/Colors.xcassets"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = folder.assetcatalog; explicitFileType = undefined; includeInIndex = 0; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C80B921A6F3F58F76C31292 /* libPods-BrainRot.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5C1FFE63BEFAABE14A35EC8D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0FD3D1B9F9F557AF9BB2C536 /* Foundation.framework in Frameworks */,
+				3F0348DF7543A176615A44A1 /* DeviceActivity.framework in Frameworks */,
+				BBE84190C64E6A85FB5E2F7F /* ManagedSettings.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		669B73C123F1AC0EEC042E6D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07AB5B5B79591704CFFCD462 /* Foundation.framework in Frameworks */,
+				403C222395508049B47A7CB1 /* WidgetKit.framework in Frameworks */,
+				A7A2F877B7B4968E075B4C68 /* SwiftUI.framework in Frameworks */,
+				2BA9C96B2359F977B2E8B82B /* ActivityKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F106E594A1BE3E8785BE2A28 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				77218A6EFE5B991CB693EB7F /* Foundation.framework in Frameworks */,
+				5BF8003E2176CD5A84A1310E /* DeviceActivity.framework in Frameworks */,
+				189F89EFABA1BCAB9C761D30 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13B07FAE1A68108700A75B9A /* BrainRot */ = {
+			isa = PBXGroup;
+			children = (
+				E13156E52F8CFD8300F9E3A8 /* BrainRot.entitlements */,
+				13B07FB51A68108700A75B9A /* Images.xcassets */,
+				761780EC2CA45674006654EE /* AppDelegate.swift */,
+				13B07FB61A68108700A75B9A /* Info.plist */,
+				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
+				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				3EA9C3F8CC665FD5C2E1F34D /* ScreenTimeManager.swift */,
+				06B8F63460ACBB74EF1C02E7 /* ScreenTimeManager.m */,
+				B1C2D3E4F5A6B7C8D9E0F1A2 /* ScreenTimeReportView.swift */,
+				B2C3D4E5F6A7B8C9D0E1F2A3 /* ScreenTimeReportView.m */,
+				D1E2F3A4B5C6D7E8F9012345 /* ScreenTimePeriodReportView.swift */,
+				D2E3F4A5B6C7D8E9F0123456 /* ScreenTimePeriodReportView.m */,
+				33586A874814011F567E5E12 /* UsageTracker.swift */,
+				7B633896FB48F875C10C72E8 /* UsageTracker.m */,
+				35E48719E00834C591A49A30 /* LiveActivityManager.swift */,
+				FAE6A8B4D999F1C19A3CAB72 /* LiveActivityManager.m */,
+				E3BF8BAB20E64F2FBFBF54D9 /* BootSplash.storyboard */,
+				82217E6D8B8C42209B1207F5 /* Colors.xcassets */,
+			);
+			name = BrainRot;
+			sourceTree = "<group>";
+		};
+		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				5DCACB8F33CDC322A6C60F78 /* libPods-BrainRot.a */,
+				A086CB15EE5AAAC0594A6CC0 /* iOS */,
+				84E6E6D132804DDCC7D9AF5C /* DeviceActivity.framework */,
+				A20DE2B8698CEBC01B6893C3 /* ManagedSettings.framework */,
+				613C59349F8F6C9FD42EE751 /* DeviceActivity.framework */,
+				74DB6969E8616EECF6ED1AB0 /* SwiftUI.framework */,
+				F2C630BA36E4E397807A8C07 /* WidgetKit.framework */,
+				34D9D92427201E4239B50068 /* SwiftUI.framework */,
+				952F7EFECBF97454327AFAA9 /* ActivityKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		50BDA616C66C6701816F1C35 /* DeviceActivityReportExtension */ = {
+			isa = PBXGroup;
+			children = (
+				38BDA971B561E31B559D3D3A /* DeviceActivityReportExtension.swift */,
+				685101B84C1CC42F7C7A8063 /* TotalActivityReport.swift */,
+				1B6CC4BCBB29324941E9F155 /* TotalActivityView.swift */,
+				C2D3E4F5A6B7C8D9E0F12345 /* PeriodActivityReport.swift */,
+				C1D2E3F4A5B6C7D8E9F01234 /* PeriodActivityView.swift */,
+				C198CB4F33A76F864B7458A0 /* Info.plist */,
+			);
+			path = DeviceActivityReportExtension;
+			sourceTree = "<group>";
+		};
+		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		83CBB9F61A601CBA00E9B192 = {
+			isa = PBXGroup;
+			children = (
+				13B07FAE1A68108700A75B9A /* BrainRot */,
+				832341AE1AAA6A7D00B99B32 /* Libraries */,
+				83CBBA001A601CBA00E9B192 /* Products */,
+				2D16E6871FA4F8E400B85C8A /* Frameworks */,
+				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				B49BF03B434251C36A216755 /* DeviceActivityMonitorExtension */,
+				50BDA616C66C6701816F1C35 /* DeviceActivityReportExtension */,
+				DA463D4381D8E7787DFE0C3B /* FocusLiveActivity */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
+		};
+		83CBBA001A601CBA00E9B192 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				13B07F961A680F5B00A75B9A /* BrainRot.app */,
+				93D931A0601A8D8F0673A35D /* DeviceActivityMonitorExtension.appex */,
+				6A3B19692FCFB1C4983A9E7B /* DeviceActivityReportExtension.appex */,
+				0B998B1654082D7C6111679B /* FocusLiveActivity.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A086CB15EE5AAAC0594A6CC0 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				FBAB7DFB5E985680E7E05AA9 /* Foundation.framework */,
+				E6099439A523FE7C0E3825A0 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		B49BF03B434251C36A216755 /* DeviceActivityMonitorExtension */ = {
+			isa = PBXGroup;
+			children = (
+				E8E02DFA8370F5AC18161750 /* DeviceActivityMonitorExtension.swift */,
+				14E348DF07D1C00FBAFD33C5 /* Info.plist */,
+			);
+			path = DeviceActivityMonitorExtension;
+			sourceTree = "<group>";
+		};
+		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				3B4392A12AC88292D35C810B /* Pods-BrainRot.debug.xcconfig */,
+				5709B34CF0A7D63546082F79 /* Pods-BrainRot.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		DA463D4381D8E7787DFE0C3B /* FocusLiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				7E070FC275040727A336A892 /* FocusActivityAttributes.swift */,
+				A45A73D91E66DD9AD8D2E122 /* FocusLiveActivityWidget.swift */,
+				2C2F0536F9DCC130A1042B45 /* FocusWidgetBundle.swift */,
+				350BC36227D3A9DED7294B87 /* Info.plist */,
+				362FD754D218830E3BA23BAF /* FocusLiveActivity.entitlements */,
+			);
+			name = FocusLiveActivity;
+			path = FocusLiveActivity;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13B07F861A680F5B00A75B9A /* BrainRot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "BrainRot" */;
+			buildPhases = (
+				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				13B07F871A680F5B00A75B9A /* Sources */,
+				13B07F8C1A680F5B00A75B9A /* Frameworks */,
+				13B07F8E1A680F5B00A75B9A /* Resources */,
+				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
+				00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */,
+				E235C05ADACE081382539298 /* [CP] Copy Pods Resources */,
+				0CAC9FA7FEA4C4DDBFB3F89D /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6F932694E36067069D050672 /* PBXTargetDependency */,
+				021E90DC3384F3E6798668C1 /* PBXTargetDependency */,
+				A2BC3C4A68D0C94058D6CECD /* PBXTargetDependency */,
+			);
+			name = BrainRot;
+			productName = BrainRot;
+			productReference = 13B07F961A680F5B00A75B9A /* BrainRot.app */;
+			productType = "com.apple.product-type.application";
+		};
+		52569D247EF2D2A208726DB5 /* DeviceActivityMonitorExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3B1D087D4ED2FD4486AB247 /* Build configuration list for PBXNativeTarget "DeviceActivityMonitorExtension" */;
+			buildPhases = (
+				A641AF445EF2F08888D328F5 /* Sources */,
+				5C1FFE63BEFAABE14A35EC8D /* Frameworks */,
+				B5C380E0CD5F1360AF23FCAE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeviceActivityMonitorExtension;
+			productName = DeviceActivityMonitorExtension;
+			productReference = 93D931A0601A8D8F0673A35D /* DeviceActivityMonitorExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C425F1748FE0D228B6F44A3A /* FocusLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9186A42E840FC4F049F23E2 /* Build configuration list for PBXNativeTarget "FocusLiveActivity" */;
+			buildPhases = (
+				CA3DFDB4EA9A52AD27537389 /* Sources */,
+				669B73C123F1AC0EEC042E6D /* Frameworks */,
+				BD133F5EB60470B5E4188CF1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FocusLiveActivity;
+			productName = FocusLiveActivity;
+			productReference = 0B998B1654082D7C6111679B /* FocusLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		F20353E3997D0A4EA082CC24 /* DeviceActivityReportExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5596EF029FF47DA33C99F42A /* Build configuration list for PBXNativeTarget "DeviceActivityReportExtension" */;
+			buildPhases = (
+				CEF9D0A939269667E72FB529 /* Sources */,
+				F106E594A1BE3E8785BE2A28 /* Frameworks */,
+				3D2C7B34BF1756907DF0B379 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeviceActivityReportExtension;
+			productName = DeviceActivityReportExtension;
+			productReference = 6A3B19692FCFB1C4983A9E7B /* DeviceActivityReportExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		83CBB9F71A601CBA00E9B192 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 1210;
+				TargetAttributes = {
+					13B07F861A680F5B00A75B9A = {
+						LastSwiftMigration = 1120;
+						SystemCapabilities = {
+							com.apple.ApplicationGroups.iOS = {
+								enabled = 1;
+							};
+							com.apple.FamilyControls = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "BrainRot" */;
+			compatibilityVersion = "Xcode 12.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 83CBB9F61A601CBA00E9B192;
+			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				13B07F861A680F5B00A75B9A /* BrainRot */,
+				52569D247EF2D2A208726DB5 /* DeviceActivityMonitorExtension */,
+				F20353E3997D0A4EA082CC24 /* DeviceActivityReportExtension */,
+				C425F1748FE0D228B6F44A3A /* FocusLiveActivity */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		13B07F8E1A680F5B00A75B9A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				8AC97AF0E56941138F46E9B6 /* PrivacyInfo.xcprivacy in Resources */,
+				C342C80F8F1B42D1A0DF7320 /* BootSplash.storyboard in Resources */,
+				B847211165EB42D085CEBA0C /* Colors.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		3D2C7B34BF1756907DF0B379 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B5C380E0CD5F1360AF23FCAE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BD133F5EB60470B5E4188CF1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/.xcode.env",
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"\\\"$WITH_ENVIRONMENT\\\" \\\"$REACT_NATIVE_XCODE\\\"\"\n";
+		};
+		00EEFC60759A1932668264C0 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BrainRot/Pods-BrainRot-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BrainRot/Pods-BrainRot-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BrainRot/Pods-BrainRot-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-BrainRot-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BrainRot/Pods-BrainRot-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-BrainRot/Pods-BrainRot-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-BrainRot/Pods-BrainRot-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13B07F871A680F5B00A75B9A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
+				435347EA0C7DA079D9AE233F /* ScreenTimeManager.swift in Sources */,
+				2FBD62272161A303EA67A915 /* ScreenTimeManager.m in Sources */,
+				A1B2C3D4E5F6A7B8C9D0E1F2 /* ScreenTimeReportView.swift in Sources */,
+				A2B3C4D5E6F7A8B9C0D1E2F3 /* ScreenTimeReportView.m in Sources */,
+				D1E2F3A4B5C6D7E8F9012346 /* ScreenTimePeriodReportView.swift in Sources */,
+				D2E3F4A5B6C7D8E9F0123457 /* ScreenTimePeriodReportView.m in Sources */,
+				98831AA7F0E7FCBBAD2E7340 /* UsageTracker.swift in Sources */,
+				D48055EE02D3D125812E3451 /* UsageTracker.m in Sources */,
+				ECB6D1345307BE472B0F2C16 /* LiveActivityManager.swift in Sources */,
+				E8EF43DEAF3F30A724965A29 /* LiveActivityManager.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A641AF445EF2F08888D328F5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1EF13949363F669FBEACB53 /* DeviceActivityMonitorExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CA3DFDB4EA9A52AD27537389 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6A3AA54CAACE01AA40420E6 /* FocusActivityAttributes.swift in Sources */,
+				1826CFF9EAC1856565F41075 /* FocusLiveActivityWidget.swift in Sources */,
+				27DAF31B3DC173972E39759C /* FocusWidgetBundle.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CEF9D0A939269667E72FB529 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9CA7A8302F44A084ACC17039 /* DeviceActivityReportExtension.swift in Sources */,
+				0E8A544EF8F554C05C8F9DF7 /* TotalActivityReport.swift in Sources */,
+				499AF31F74AE9061773274E3 /* TotalActivityView.swift in Sources */,
+				C2D3E4F5A6B7C8D9E0F12346 /* PeriodActivityReport.swift in Sources */,
+				C1D2E3F4A5B6C7D8E9F01235 /* PeriodActivityView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		021E90DC3384F3E6798668C1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DeviceActivityReportExtension;
+			target = F20353E3997D0A4EA082CC24 /* DeviceActivityReportExtension */;
+			targetProxy = BFB0EDB642FFD0E4EAAEB12A /* PBXContainerItemProxy */;
+		};
+		6F932694E36067069D050672 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DeviceActivityMonitorExtension;
+			target = 52569D247EF2D2A208726DB5 /* DeviceActivityMonitorExtension */;
+			targetProxy = 7B6A32D6D1CA1E15EAC61887 /* PBXContainerItemProxy */;
+		};
+		A2BC3C4A68D0C94058D6CECD /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = FocusLiveActivity;
+			target = C425F1748FE0D228B6F44A3A /* FocusLiveActivity */;
+			targetProxy = 9B22001209F66DF375A515AE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		13B07F941A680F5B00A75B9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-BrainRot.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = BrainRot/BrainRot.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = BrainRot/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass;
+				PRODUCT_NAME = BrainRot;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		13B07F951A680F5B00A75B9A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5709B34CF0A7D63546082F79 /* Pods-BrainRot.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = BrainRot/BrainRot.entitlements;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				INFOPLIST_FILE = BrainRot/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass;
+				PRODUCT_NAME = BrainRot;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		2D3D0C5BB52E1191270A6956 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeviceActivityMonitorExtension/DeviceActivityMonitorExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeviceActivityMonitorExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass.DeviceActivityMonitor;
+				PRODUCT_NAME = DeviceActivityMonitorExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		6B38789CF1449F51A18AB1DC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = FocusLiveActivity/FocusLiveActivity.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXECUTABLE_NAME = FocusLiveActivity;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FocusLiveActivity/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass.FocusLiveActivity;
+				PRODUCT_NAME = FocusLiveActivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		77F8B62DD80E47C8B91CD02E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeviceActivityReportExtension/DeviceActivityReportExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeviceActivityReportExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass.DeviceActivityReport;
+				PRODUCT_NAME = DeviceActivityReportExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		83CBBA201A601CBA00E9B192 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"\"$(SDKROOT)/usr/lib/swift\"",
+					"\"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\"",
+					"\"$(inherited)\"",
+				);
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(OTHER_CFLAGS)",
+					"-DFOLLY_NO_CONFIG",
+					"-DFOLLY_MOBILE=1",
+					"-DFOLLY_USE_LIBCPP=1",
+					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				USE_HERMES = true;
+			};
+			name = Debug;
+		};
+		83CBBA211A601CBA00E9B192 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "";
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"\"$(SDKROOT)/usr/lib/swift\"",
+					"\"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\"",
+					"\"$(inherited)\"",
+				);
+				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(OTHER_CFLAGS)",
+					"-DFOLLY_NO_CONFIG",
+					"-DFOLLY_MOBILE=1",
+					"-DFOLLY_USE_LIBCPP=1",
+					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
+				SDKROOT = iphoneos;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				USE_HERMES = true;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		B2F1D379F570CFC92AFBF26D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = FocusLiveActivity/FocusLiveActivity.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				EXECUTABLE_NAME = FocusLiveActivity;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FocusLiveActivity/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass.FocusLiveActivity;
+				PRODUCT_NAME = FocusLiveActivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		CAEA5BD5C5569B3F8DD762B1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeviceActivityReportExtension/DeviceActivityReportExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeviceActivityReportExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass.DeviceActivityReport;
+				PRODUCT_NAME = DeviceActivityReportExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EA657DD030E50CFD4E443D7E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = DeviceActivityMonitorExtension/DeviceActivityMonitorExtension.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 2N6RK7LVDC;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DeviceActivityMonitorExtension/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.safee.TouchGrass.DeviceActivityMonitor;
+				PRODUCT_NAME = DeviceActivityMonitorExtension;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "BrainRot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				13B07F941A680F5B00A75B9A /* Debug */,
+				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5596EF029FF47DA33C99F42A /* Build configuration list for PBXNativeTarget "DeviceActivityReportExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				77F8B62DD80E47C8B91CD02E /* Release */,
+				CAEA5BD5C5569B3F8DD762B1 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "BrainRot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83CBBA201A601CBA00E9B192 /* Debug */,
+				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3B1D087D4ED2FD4486AB247 /* Build configuration list for PBXNativeTarget "DeviceActivityMonitorExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EA657DD030E50CFD4E443D7E /* Release */,
+				2D3D0C5BB52E1191270A6956 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A9186A42E840FC4F049F23E2 /* Build configuration list for PBXNativeTarget "FocusLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6B38789CF1449F51A18AB1DC /* Release */,
+				B2F1D379F570CFC92AFBF26D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
+}

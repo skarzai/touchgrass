@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top Garden Pests — Design Options</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #071610;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 48px 24px 80px;
+      color: #fff;
+    }
+    h1 { text-align: center; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { text-align: center; font-size: 13px; color: #6B7280; margin-bottom: 40px; }
+    .options { display: flex; flex-direction: column; gap: 40px; max-width: 380px; margin: 0 auto; }
+    .option-tag { font-size: 10px; font-weight: 700; color: #34D399; letter-spacing: 0.5px; margin-bottom: 10px; text-transform: uppercase; }
+
+    /* shared app icon placeholder */
+    .icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION A — Current (list + gradient bars)
+       ═══════════════════════════════════════════════════ */
+    .card-a {
+      background: #1A2B23;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(52,211,153,0.06);
+    }
+    .card-a .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .card-a .header h3 { font-size: 16px; font-weight: 700; }
+    .card-a .header .see-all { font-size: 13px; color: #34D399; }
+    .card-a .row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .card-a .row:last-child { border-bottom: none; }
+    .card-a .details { flex: 1; }
+    .card-a .name-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .card-a .name { font-size: 14px; font-weight: 600; }
+    .card-a .time { font-size: 13px; color: #9CA3AF; }
+    .card-a .bar-track { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; margin-bottom: 4px; }
+    .card-a .bar-fill { height: 4px; border-radius: 2px; }
+    .card-a .cat { font-size: 11px; color: #6B7280; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION B — Minimal Ranked (no bars, tight layout)
+       ═══════════════════════════════════════════════════ */
+    .card-b {
+      background: transparent;
+      padding: 0 4px;
+    }
+    .card-b .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; }
+    .card-b .header h3 { font-size: 13px; font-weight: 500; color: #9CA3AF; }
+    .card-b .header .see-all { font-size: 12px; color: #34D399; }
+    .card-b .row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .card-b .row:last-child { border-bottom: none; }
+    .card-b .rank { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.2); width: 18px; text-align: center; }
+    .card-b .info { flex: 1; }
+    .card-b .name { font-size: 15px; font-weight: 600; color: #fff; }
+    .card-b .cat { font-size: 11px; color: #6B7280; margin-top: 2px; }
+    .card-b .time-col { text-align: right; }
+    .card-b .time { font-size: 18px; font-weight: 700; color: #fff; }
+    .card-b .pct { font-size: 10px; color: #EF4444; margin-top: 2px; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION C — Horizontal Bar Chart
+       ═══════════════════════════════════════════════════ */
+    .card-c {
+      background: #1A2B23;
+      border-radius: 20px;
+      padding: 20px;
+      border: 1px solid rgba(52,211,153,0.06);
+    }
+    .card-c .header { margin-bottom: 20px; }
+    .card-c .header h3 { font-size: 13px; font-weight: 500; color: #9CA3AF; }
+    .card-c .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .card-c .bar-row:last-child { margin-bottom: 0; }
+    .card-c .bar-label { width: 80px; display: flex; align-items: center; gap: 8px; }
+    .card-c .bar-label .mini-icon { width: 24px; height: 24px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+    .card-c .bar-label .lbl-name { font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; }
+    .card-c .bar-track { flex: 1; height: 28px; background: rgba(255,255,255,0.04); border-radius: 6px; overflow: hidden; position: relative; }
+    .card-c .bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; min-width: 50px; }
+    .card-c .bar-fill span { font-size: 12px; font-weight: 700; color: #fff; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION D — Podium Style (top 3 emphasis)
+       ═══════════════════════════════════════════════════ */
+    .card-d {
+      background: #1A2B23;
+      border-radius: 20px;
+      padding: 24px 20px;
+      border: 1px solid rgba(52,211,153,0.06);
+    }
+    .card-d .header { text-align: center; margin-bottom: 20px; }
+    .card-d .header h3 { font-size: 13px; font-weight: 500; color: #9CA3AF; }
+    .card-d .podium { display: flex; align-items: flex-end; justify-content: center; gap: 12px; }
+    .card-d .podium-item { text-align: center; flex: 1; }
+    .card-d .podium-item .p-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin: 0 auto 8px; }
+    .card-d .podium-item .p-name { font-size: 11px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .card-d .podium-item .p-time { font-size: 16px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .card-d .podium-item .p-bar { margin: 0 auto; width: 100%; border-radius: 8px 8px 0 0; }
+    .card-d .podium-item.first .p-bar  { height: 80px; background: linear-gradient(180deg, #A78BFA 0%, rgba(167,139,250,0.15) 100%); }
+    .card-d .podium-item.first .p-icon { box-shadow: 0 0 16px rgba(167,139,250,0.3); }
+    .card-d .podium-item.second .p-bar { height: 56px; background: linear-gradient(180deg, #38BDF8 0%, rgba(56,189,248,0.15) 100%); }
+    .card-d .podium-item.third .p-bar  { height: 36px; background: linear-gradient(180deg, #34D399 0%, rgba(52,211,153,0.15) 100%); }
+    .card-d .medal { font-size: 10px; font-weight: 700; margin-bottom: 4px; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION E — Compact Pill Chips
+       ═══════════════════════════════════════════════════ */
+    .card-e {
+      padding: 0 4px;
+    }
+    .card-e .header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .card-e .header h3 { font-size: 13px; font-weight: 500; color: #9CA3AF; }
+    .card-e .header .see-all { font-size: 12px; color: #34D399; }
+    .card-e .chips { display: flex; flex-direction: column; gap: 8px; }
+    .card-e .chip {
+      display: flex; align-items: center; gap: 12px;
+      background: #1A2B23; border-radius: 16px; padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .card-e .chip .c-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .card-e .chip .c-info { flex: 1; }
+    .card-e .chip .c-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .card-e .chip .c-cat { font-size: 11px; color: #6B7280; margin-top: 1px; }
+    .card-e .chip .c-right { text-align: right; }
+    .card-e .chip .c-time { font-size: 15px; font-weight: 700; color: #fff; }
+    .card-e .chip .c-pct { font-size: 10px; color: #EF4444; margin-top: 1px; }
+    .card-e .chip .c-ring { width: 32px; height: 32px; position: relative; }
+    .card-e .chip .c-ring svg { transform: rotate(-90deg); }
+  </style>
+</head>
+<body>
+  <h1>Top Garden Pests Options</h1>
+  <p class="subtitle">Your biggest screen time offenders</p>
+
+  <div class="options">
+
+    <!-- ── A: Current ── -->
+    <div>
+      <div class="option-tag">Option A — Current</div>
+      <div class="card-a">
+        <div class="header">
+          <h3>Top Garden Pests &#128027;</h3>
+          <span class="see-all">See all</span>
+        </div>
+        <div class="row">
+          <div class="icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);">&#128247;</div>
+          <div class="details">
+            <div class="name-row"><span class="name">Instagram</span><span class="time">2h 14m</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#A78BFA,#7C3AED);"></div></div>
+            <span class="cat">Social</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="icon" style="background:linear-gradient(135deg,#F472B6,#EC4899);">&#9654;</div>
+          <div class="details">
+            <div class="name-row"><span class="name">YouTube</span><span class="time">1h 38m</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:73%;background:linear-gradient(90deg,#F472B6,#EC4899);"></div></div>
+            <span class="cat">Entertainment</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="icon" style="background:linear-gradient(135deg,#38BDF8,#0284C7);">&#128172;</div>
+          <div class="details">
+            <div class="name-row"><span class="name">Messages</span><span class="time">52m</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:39%;background:linear-gradient(90deg,#38BDF8,#0284C7);"></div></div>
+            <span class="cat">Communication</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── B: Minimal Ranked ── -->
+    <div>
+      <div class="option-tag">Option B — Minimal Ranked</div>
+      <div class="card-b">
+        <div class="header">
+          <h3>Top Garden Pests</h3>
+          <span class="see-all">See all &rarr;</span>
+        </div>
+        <div class="row">
+          <span class="rank">1</span>
+          <div class="icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);">&#128247;</div>
+          <div class="info">
+            <div class="name">Instagram</div>
+            <div class="cat">Social</div>
+          </div>
+          <div class="time-col">
+            <div class="time">2h 14m</div>
+            <div class="pct">34% of today</div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="rank">2</span>
+          <div class="icon" style="background:linear-gradient(135deg,#F472B6,#EC4899);">&#9654;</div>
+          <div class="info">
+            <div class="name">YouTube</div>
+            <div class="cat">Entertainment</div>
+          </div>
+          <div class="time-col">
+            <div class="time">1h 38m</div>
+            <div class="pct">25% of today</div>
+          </div>
+        </div>
+        <div class="row">
+          <span class="rank">3</span>
+          <div class="icon" style="background:linear-gradient(135deg,#38BDF8,#0284C7);">&#128172;</div>
+          <div class="info">
+            <div class="name">Messages</div>
+            <div class="cat">Communication</div>
+          </div>
+          <div class="time-col">
+            <div class="time">52m</div>
+            <div class="pct">13% of today</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── C: Horizontal Bar Chart ── -->
+    <div>
+      <div class="option-tag">Option C — Horizontal Bar Chart</div>
+      <div class="card-c">
+        <div class="header">
+          <h3>Biggest time sinks today</h3>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <div class="mini-icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);">&#128247;</div>
+            <span class="lbl-name">Instagram</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:100%;background:linear-gradient(90deg,#A78BFA,#7C3AED);"><span>2h 14m</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <div class="mini-icon" style="background:linear-gradient(135deg,#F472B6,#EC4899);">&#9654;</div>
+            <span class="lbl-name">YouTube</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:73%;background:linear-gradient(90deg,#F472B6,#EC4899);"><span>1h 38m</span></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <div class="mini-icon" style="background:linear-gradient(135deg,#38BDF8,#0284C7);">&#128172;</div>
+            <span class="lbl-name">Messages</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:39%;background:linear-gradient(90deg,#38BDF8,#0284C7);"><span>52m</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── D: Podium Style ── -->
+    <div>
+      <div class="option-tag">Option D — Podium</div>
+      <div class="card-d">
+        <div class="header">
+          <h3>Today's Biggest Pests</h3>
+        </div>
+        <div class="podium">
+          <div class="podium-item second">
+            <div class="medal" style="color:#38BDF8;">&#129352;</div>
+            <div class="p-icon" style="background:linear-gradient(135deg,#F472B6,#EC4899);">&#9654;</div>
+            <div class="p-name">YouTube</div>
+            <div class="p-time">1h 38m</div>
+            <div class="p-bar"></div>
+          </div>
+          <div class="podium-item first">
+            <div class="medal" style="color:#FBBF24;">&#129351;</div>
+            <div class="p-icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);">&#128247;</div>
+            <div class="p-name">Instagram</div>
+            <div class="p-time">2h 14m</div>
+            <div class="p-bar"></div>
+          </div>
+          <div class="podium-item third">
+            <div class="medal" style="color:#34D399;">&#129353;</div>
+            <div class="p-icon" style="background:linear-gradient(135deg,#38BDF8,#0284C7);">&#128172;</div>
+            <div class="p-name">Messages</div>
+            <div class="p-time">52m</div>
+            <div class="p-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── E: Compact Pill Chips ── -->
+    <div>
+      <div class="option-tag">Option E — Compact Chips</div>
+      <div class="card-e">
+        <div class="header">
+          <h3>Top Garden Pests</h3>
+          <span class="see-all">See all &rarr;</span>
+        </div>
+        <div class="chips">
+          <div class="chip">
+            <div class="c-icon" style="background:linear-gradient(135deg,#A78BFA,#7C3AED);">&#128247;</div>
+            <div class="c-info">
+              <div class="c-name">Instagram</div>
+              <div class="c-cat">Social</div>
+            </div>
+            <div class="c-right">
+              <div class="c-time">2h 14m</div>
+              <div class="c-pct">34%</div>
+            </div>
+            <svg class="c-ring" width="32" height="32" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3"/>
+              <circle cx="16" cy="16" r="13" fill="none" stroke="#A78BFA" stroke-width="3" stroke-dasharray="81.7" stroke-dashoffset="54" stroke-linecap="round" transform="rotate(-90 16 16)"/>
+            </svg>
+          </div>
+          <div class="chip">
+            <div class="c-icon" style="background:linear-gradient(135deg,#F472B6,#EC4899);">&#9654;</div>
+            <div class="c-info">
+              <div class="c-name">YouTube</div>
+              <div class="c-cat">Entertainment</div>
+            </div>
+            <div class="c-right">
+              <div class="c-time">1h 38m</div>
+              <div class="c-pct">25%</div>
+            </div>
+            <svg class="c-ring" width="32" height="32" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3"/>
+              <circle cx="16" cy="16" r="13" fill="none" stroke="#F472B6" stroke-width="3" stroke-dasharray="81.7" stroke-dashoffset="61" stroke-linecap="round" transform="rotate(-90 16 16)"/>
+            </svg>
+          </div>
+          <div class="chip">
+            <div class="c-icon" style="background:linear-gradient(135deg,#38BDF8,#0284C7);">&#128172;</div>
+            <div class="c-info">
+              <div class="c-name">Messages</div>
+              <div class="c-cat">Communication</div>
+            </div>
+            <div class="c-right">
+              <div class="c-time">52m</div>
+              <div class="c-pct">13%</div>
+            </div>
+            <svg class="c-ring" width="32" height="32" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="3"/>
+              <circle cx="16" cy="16" r="13" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="81.7" stroke-dashoffset="71" stroke-linecap="round" transform="rotate(-90 16 16)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Protect Screen — Design Options</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #050E0A;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      padding: 40px 20px 80px;
+      color: #fff;
+    }
+    h1 { text-align: center; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { text-align: center; font-size: 13px; color: #6B7280; margin-bottom: 44px; }
+    .options { display: flex; flex-direction: column; gap: 56px; max-width: 380px; margin: 0 auto; }
+    .option-tag { font-size: 10px; font-weight: 700; color: #34D399; letter-spacing: 0.5px; margin-bottom: 12px; text-transform: uppercase; }
+
+    /* phone frame */
+    .phone {
+      background: #071610;
+      border-radius: 28px;
+      padding: 20px 16px 28px;
+      border: 1px solid rgba(255,255,255,0.04);
+      position: relative;
+      overflow: hidden;
+    }
+    .phone .fab {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 25px;
+      background: linear-gradient(135deg, #34D399, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(52,211,153,0.35);
+    }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION A — Current
+       ═══════════════════════════════════════════════════ */
+    .opt-a .header-card {
+      background: #0F1F18;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 12px;
+    }
+    .opt-a .header-card h2 { font-size: 22px; font-weight: 800; color: #34D399; margin-bottom: 8px; }
+    .opt-a .header-card p { font-size: 14px; color: rgba(255,255,255,0.5); line-height: 20px; }
+    .opt-a .count { font-size: 11px; font-weight: 700; color: #6B7280; letter-spacing: 1.5px; margin-bottom: 12px; }
+    .opt-a .empty { text-align: center; padding: 48px 20px; }
+    .opt-a .empty .emoji { font-size: 56px; margin-bottom: 12px; }
+    .opt-a .empty h3 { font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+    .opt-a .empty p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 20px; margin-bottom: 24px; }
+    .opt-a .empty .btn { display: inline-block; background: linear-gradient(135deg,#34D399,#059669); color: #fff; font-size: 15px; font-weight: 700; padding: 14px 36px; border-radius: 14px; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION B — Shield Fortress
+       ═══════════════════════════════════════════════════ */
+    .opt-b .hero {
+      text-align: center;
+      padding: 28px 16px;
+      position: relative;
+    }
+    .opt-b .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 70%);
+    }
+    .opt-b .shield { font-size: 64px; margin-bottom: 16px; position: relative; }
+    .opt-b .hero h2 { font-size: 24px; font-weight: 200; letter-spacing: -0.5px; margin-bottom: 4px; }
+    .opt-b .hero h2 b { font-weight: 700; color: #34D399; }
+    .opt-b .hero .sub { font-size: 13px; color: #6B7280; margin-bottom: 24px; }
+    .opt-b .status-bar {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: rgba(52,211,153,0.06);
+      border-radius: 999px; padding: 8px 20px;
+      margin: 0 auto 28px; width: fit-content;
+    }
+    .opt-b .status-dot { width: 8px; height: 8px; border-radius: 4px; background: #6B7280; }
+    .opt-b .status-text { font-size: 12px; font-weight: 600; color: #6B7280; }
+    .opt-b .quick-actions { display: flex; flex-direction: column; gap: 10px; }
+    .opt-b .action-card {
+      display: flex; align-items: center; gap: 14px;
+      background: #0F1F18; border-radius: 16px; padding: 16px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .opt-b .action-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .opt-b .action-info { flex: 1; }
+    .opt-b .action-info .name { font-size: 15px; font-weight: 600; }
+    .opt-b .action-info .desc { font-size: 12px; color: #6B7280; margin-top: 2px; }
+    .opt-b .action-arrow { font-size: 16px; color: #6B7280; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION C — Minimal Status
+       ═══════════════════════════════════════════════════ */
+    .opt-c .top { padding: 12px 4px 20px; }
+    .opt-c .top .label { font-size: 13px; font-weight: 500; color: #9CA3AF; margin-bottom: 4px; }
+    .opt-c .top .big { font-size: 48px; font-weight: 200; color: #fff; letter-spacing: -1px; line-height: 1; margin-bottom: 4px; }
+    .opt-c .top .big b { font-weight: 700; color: #34D399; }
+    .opt-c .top .sub { font-size: 12px; color: #6B7280; }
+    .opt-c .divider { height: 1px; background: rgba(255,255,255,0.06); margin: 4px 0 20px; }
+    .opt-c .empty-block { text-align: center; padding: 40px 16px; }
+    .opt-c .empty-block .ring {
+      width: 80px; height: 80px; border-radius: 40px;
+      border: 2px dashed rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; font-size: 32px;
+    }
+    .opt-c .empty-block h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .opt-c .empty-block p { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 19px; margin-bottom: 20px; }
+    .opt-c .empty-block .btn {
+      display: inline-block; font-size: 14px; font-weight: 600; color: #34D399;
+      padding: 12px 28px; border-radius: 999px;
+      border: 1.5px solid #34D399; background: transparent;
+    }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION D — Category Quick-Set
+       ═══════════════════════════════════════════════════ */
+    .opt-d .header { padding: 4px 4px 20px; }
+    .opt-d .header h2 { font-size: 13px; font-weight: 500; color: #9CA3AF; margin-bottom: 4px; }
+    .opt-d .header .stat { font-size: 28px; font-weight: 700; color: #fff; margin-bottom: 2px; }
+    .opt-d .header .sub { font-size: 12px; color: #6B7280; }
+    .opt-d .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .opt-d .cat-card {
+      background: #0F1F18; border-radius: 16px; padding: 18px 14px;
+      text-align: center; border: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer; transition: border-color 0.2s;
+    }
+    .opt-d .cat-card:hover { border-color: rgba(52,211,153,0.2); }
+    .opt-d .cat-card .emoji { font-size: 28px; margin-bottom: 8px; }
+    .opt-d .cat-card .name { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 2px; }
+    .opt-d .cat-card .count { font-size: 11px; color: #6B7280; }
+    .opt-d .cat-card .badge {
+      display: inline-block; margin-top: 8px; font-size: 10px; font-weight: 600;
+      color: #34D399; background: rgba(52,211,153,0.1); padding: 3px 10px; border-radius: 99px;
+    }
+    .opt-d .custom-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; border: 1.5px dashed rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 14px; cursor: pointer;
+    }
+    .opt-d .custom-btn span { font-size: 13px; color: #6B7280; }
+
+    /* ═══════════════════════════════════════════════════
+       OPTION E — Garden Barrier
+       ═══════════════════════════════════════════════════ */
+    .opt-e .hero {
+      text-align: center;
+      padding: 16px 16px 24px;
+    }
+    .opt-e .fence { font-size: 48px; margin-bottom: 12px; letter-spacing: 6px; }
+    .opt-e .hero h2 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .opt-e .hero p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 19px; margin-bottom: 20px; }
+    .opt-e .meter-wrap { padding: 0 8px; margin-bottom: 24px; }
+    .opt-e .meter-label-row { display: flex; justify-content: space-between; margin-bottom: 8px; }
+    .opt-e .meter-label { font-size: 11px; font-weight: 600; color: #6B7280; text-transform: uppercase; letter-spacing: 0.5px; }
+    .opt-e .meter-val { font-size: 11px; font-weight: 700; color: #34D399; }
+    .opt-e .meter-track { height: 8px; background: rgba(255,255,255,0.04); border-radius: 4px; overflow: hidden; }
+    .opt-e .meter-fill { height: 100%; width: 0%; border-radius: 4px; background: linear-gradient(90deg, #34D399, #059669); }
+    .opt-e .threats { display: flex; flex-direction: column; gap: 8px; }
+    .opt-e .threat {
+      display: flex; align-items: center; gap: 12px;
+      background: #0F1F18; border-radius: 14px; padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .opt-e .threat .t-icon { font-size: 20px; }
+    .opt-e .threat .t-info { flex: 1; }
+    .opt-e .threat .t-name { font-size: 14px; font-weight: 600; color: #fff; }
+    .opt-e .threat .t-sub { font-size: 11px; color: #6B7280; margin-top: 1px; }
+    .opt-e .threat .t-action {
+      font-size: 11px; font-weight: 700; color: #34D399;
+      background: rgba(52,211,153,0.1); padding: 5px 12px; border-radius: 99px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Protect Screen Options</h1>
+  <p class="subtitle">Empty state + overall layout vibe</p>
+
+  <div class="options">
+
+    <!-- ── A: Current ── -->
+    <div>
+      <div class="option-tag">Option A — Current</div>
+      <div class="phone opt-a">
+        <div class="header-card">
+          <h2>Protect the Canopy</h2>
+          <p>Distracting apps are like invasive species. Manage your limits to let your focus garden thrive.</p>
+        </div>
+        <div class="count">0 ACTIVE PROTECTIONS</div>
+        <div class="empty">
+          <div class="emoji">&#9201;</div>
+          <h3>No Limits Set</h3>
+          <p>Set daily usage limits on distracting apps. They'll be blocked once you hit the limit.</p>
+          <div class="btn">Set App Limits</div>
+        </div>
+        <div class="fab">+</div>
+      </div>
+    </div>
+
+    <!-- ── B: Shield Fortress ── -->
+    <div>
+      <div class="option-tag">Option B — Shield Fortress</div>
+      <div class="phone opt-b">
+        <div class="hero">
+          <div class="shield">&#128737;&#65039;</div>
+          <h2>Your garden is <b>unprotected</b></h2>
+          <div class="sub">No barriers against distracting apps yet</div>
+          <div class="status-bar">
+            <div class="status-dot"></div>
+            <span class="status-text">0 protections active</span>
+          </div>
+        </div>
+        <div class="quick-actions">
+          <div class="action-card">
+            <div class="action-icon" style="background:rgba(167,139,250,0.12);">&#128247;</div>
+            <div class="action-info">
+              <div class="name">Block Social Media</div>
+              <div class="desc">Instagram, TikTok, X, Snapchat</div>
+            </div>
+            <span class="action-arrow">&rsaquo;</span>
+          </div>
+          <div class="action-card">
+            <div class="action-icon" style="background:rgba(244,114,182,0.12);">&#127916;</div>
+            <div class="action-info">
+              <div class="name">Block Entertainment</div>
+              <div class="desc">YouTube, Netflix, Twitch</div>
+            </div>
+            <span class="action-arrow">&rsaquo;</span>
+          </div>
+          <div class="action-card">
+            <div class="action-icon" style="background:rgba(52,211,153,0.12);">&#9881;&#65039;</div>
+            <div class="action-info">
+              <div class="name">Custom Selection</div>
+              <div class="desc">Pick specific apps to limit</div>
+            </div>
+            <span class="action-arrow">&rsaquo;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── C: Minimal Status ── -->
+    <div>
+      <div class="option-tag">Option C — Minimal Status</div>
+      <div class="phone opt-c">
+        <div class="top">
+          <div class="label">App Protections</div>
+          <div class="big"><b>0</b> active</div>
+          <div class="sub">No apps are being limited right now</div>
+        </div>
+        <div class="divider"></div>
+        <div class="empty-block">
+          <div class="ring">&#128027;</div>
+          <h3>Pests roaming free</h3>
+          <p>Your garden has no defenses. Set limits on distracting apps to protect your focus.</p>
+          <div class="btn">Add Protection</div>
+        </div>
+        <div class="fab">+</div>
+      </div>
+    </div>
+
+    <!-- ── D: Category Quick-Set ── -->
+    <div>
+      <div class="option-tag">Option D — Category Quick-Set</div>
+      <div class="phone opt-d">
+        <div class="header">
+          <h2>Protect your garden</h2>
+          <div class="stat">0 apps blocked</div>
+          <div class="sub">Tap a category to set limits instantly</div>
+        </div>
+        <div class="cat-grid">
+          <div class="cat-card">
+            <div class="emoji">&#128247;</div>
+            <div class="name">Social</div>
+            <div class="count">4 apps</div>
+            <div class="badge">Quick Block</div>
+          </div>
+          <div class="cat-card">
+            <div class="emoji">&#127916;</div>
+            <div class="name">Entertainment</div>
+            <div class="count">3 apps</div>
+            <div class="badge">Quick Block</div>
+          </div>
+          <div class="cat-card">
+            <div class="emoji">&#127918;</div>
+            <div class="name">Games</div>
+            <div class="count">2 apps</div>
+            <div class="badge">Quick Block</div>
+          </div>
+          <div class="cat-card">
+            <div class="emoji">&#128231;</div>
+            <div class="name">Messaging</div>
+            <div class="count">3 apps</div>
+            <div class="badge">Quick Block</div>
+          </div>
+        </div>
+        <div class="custom-btn">
+          <span>+ Custom app selection</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── E: Garden Barrier ── -->
+    <div>
+      <div class="option-tag">Option E — Garden Barrier</div>
+      <div class="phone opt-e">
+        <div class="hero">
+          <div class="fence">&#127793; &#129717; &#127793;</div>
+          <h2>Build Your Garden Fence</h2>
+          <p>Block the pests that steal your time. Each protection strengthens your garden's defenses.</p>
+        </div>
+        <div class="meter-wrap">
+          <div class="meter-label-row">
+            <span class="meter-label">Defense Strength</span>
+            <span class="meter-val">0%</span>
+          </div>
+          <div class="meter-track"><div class="meter-fill"></div></div>
+        </div>
+        <div class="threats">
+          <div class="threat">
+            <span class="t-icon">&#128247;</span>
+            <div class="t-info">
+              <div class="t-name">Instagram</div>
+              <div class="t-sub">2h 14m today &middot; Social</div>
+            </div>
+            <span class="t-action">Block</span>
+          </div>
+          <div class="threat">
+            <span class="t-icon">&#9654;</span>
+            <div class="t-info">
+              <div class="t-name">YouTube</div>
+              <div class="t-sub">1h 38m today &middot; Entertainment</div>
+            </div>
+            <span class="t-action">Block</span>
+          </div>
+          <div class="threat">
+            <span class="t-icon">&#128172;</span>
+            <div class="t-info">
+              <div class="t-name">TikTok</div>
+              <div class="t-sub">1h 12m today &middot; Social</div>
+            </div>
+            <span class="t-action">Block</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

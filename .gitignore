@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+# native builds
+ios/Pods/
+ios/build/
+ios/DerivedData/
+**/*.xcuserstate
+android/build/
+android/app/build/
+android/.gradle/
+# ruby
+vendor/bundle/
+# misc
+.env
+*.env
+.DS_Store
+npm-debug.log
+yarn-error.log
+coverage/
+*.keystore

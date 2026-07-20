@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typography Preview</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0F1A15;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      min-height: 100vh;
+      padding: 48px 32px 64px;
+    }
+    h1 { color: #fff; font-size: 22px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 40px; text-align: center; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 860px; margin: 0 auto; }
+    .card { background: #1A2B23; border-radius: 16px; padding: 24px; text-align: center; position: relative; }
+    .option-label { position: absolute; top: 12px; left: 16px; font-size: 10px; font-weight: 700; color: #34D399; letter-spacing: 0.5px; }
+    .card-inner { padding-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .trend-pill { display: inline-block; background: rgba(52,211,153,0.1); color: #34D399; font-size: 12px; border-radius: 20px; padding: 4px 12px; font-weight: 600; margin-top: 4px; }
+
+    .opt1-label { text-transform: uppercase; letter-spacing: 1px; font-size: 11px; font-weight: 400; color: #9CA3AF; }
+    .opt1-value { font-size: 40px; font-weight: 800; letter-spacing: -1.5px; color: #fff; line-height: 1; }
+
+    .opt2-label { font-size: 13px; font-weight: 500; color: #9CA3AF; }
+    .opt2-value { font-size: 48px; font-weight: 200; letter-spacing: -1px; color: #fff; line-height: 1; }
+
+    .opt3-label { text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 400; color: #9CA3AF; }
+    .opt3-value { font-size: 42px; font-weight: 600; letter-spacing: -0.5px; color: #fff; line-height: 1; }
+
+    .opt4-label { font-family: 'Menlo', 'Courier New', monospace; text-transform: uppercase; letter-spacing: 2px; font-size: 10px; color: #9CA3AF; }
+    .opt4-value { font-family: 'Menlo', 'Courier New', monospace; font-size: 38px; font-weight: 700; letter-spacing: 0; color: #fff; line-height: 1; }
+
+    .opt5-label { font-size: 14px; font-weight: 600; color: #9CA3AF; }
+    .opt5-value { font-size: 44px; font-weight: 700; letter-spacing: -1px; color: #fff; line-height: 1; }
+
+    .opt6-label { text-transform: uppercase; letter-spacing: 3px; font-size: 9px; color: #6B7280; }
+    .opt6-value { font-size: 52px; font-weight: 900; letter-spacing: -3px; color: #fff; line-height: 1; }
+
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } body { padding: 32px 16px 48px; } }
+  </style>
+</head>
+<body>
+  <h1>Pick a Typography Style</h1>
+  <div class="grid">
+    <div class="card">
+      <span class="option-label">Option 1 — Current</span>
+      <div class="card-inner">
+        <span class="opt1-label">DAILY AVERAGE</span>
+        <span class="opt1-value">6h 8m</span>
+        <span class="trend-pill">&darr; 23% vs last 1W</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="option-label">Option 2 — Light &amp; Elegant</span>
+      <div class="card-inner">
+        <span class="opt2-label">Daily Average</span>
+        <span class="opt2-value">6h 8m</span>
+        <span class="trend-pill">&darr; 23% vs last 1W</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="option-label">Option 3 — Clean Medium</span>
+      <div class="card-inner">
+        <span class="opt3-label">DAILY AVERAGE</span>
+        <span class="opt3-value">6h 8m</span>
+        <span class="trend-pill">&darr; 23% vs last 1W</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="option-label">Option 4 — Monospaced Dashboard</span>
+      <div class="card-inner">
+        <span class="opt4-label">DAILY AVERAGE</span>
+        <span class="opt4-value">6h 8m</span>
+        <span class="trend-pill">&darr; 23% vs last 1W</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="option-label">Option 5 — Rounded Friendly</span>
+      <div class="card-inner">
+        <span class="opt5-label">Daily Average</span>
+        <span class="opt5-value">6h 8m</span>
+        <span class="trend-pill">&darr; 23% vs last 1W</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="option-label">Option 6 — Bold Condensed</span>
+      <div class="card-inner">
+        <span class="opt6-label">AVG. DAILY</span>
+        <span class="opt6-value">6h 8m</span>
+        <span class="trend-pill">&darr; 23% vs last 1W</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zen Sanctuary — Typography Options</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #050E0A;
+      font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      padding: 40px 20px 80px;
+      color: #fff;
+    }
+    h1 { text-align: center; font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .subtitle { text-align: center; font-size: 13px; color: #6B7280; margin-bottom: 44px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    .option {
+      background: #071610;
+      border-radius: 28px;
+      padding: 28px 20px 32px;
+      border: 1px solid rgba(255,255,255,0.04);
+      text-align: center;
+      position: relative;
+    }
+    .option-tag {
+      position: absolute;
+      top: 12px; left: 16px;
+      font-size: 10px; font-weight: 700; color: #34D399;
+      letter-spacing: 0.5px;
+    }
+
+    .timer-ring {
+      width: 220px; height: 220px;
+      border: 4px solid #A78BFA;
+      border-radius: 110px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      margin: 24px auto 0;
+    }
+
+    /* ══════════════════ OPTION 1 — Current (Bold Sans) ══════════════════ */
+    .o1 .eyebrow { font-size: 11px; font-weight: 400; color: #6B7280; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+    .o1 .headline { font-size: 24px; font-weight: 800; color: #fff; letter-spacing: -0.3px; margin-bottom: 12px; }
+    .o1 .timer-num { font-size: 56px; font-weight: 800; color: #fff; letter-spacing: -2px; line-height: 1; }
+    .o1 .timer-lbl { font-size: 10px; font-weight: 600; color: #6B7280; letter-spacing: 2.5px; margin-top: 8px; }
+    .o1 .section { font-size: 10px; font-weight: 600; color: #6B7280; letter-spacing: 2.5px; margin-top: 28px; }
+
+    /* ══════════════════ OPTION 2 — Meditation Light ══════════════════ */
+    .o2 .eyebrow { font-size: 10px; font-weight: 300; color: #A78BFA; letter-spacing: 6px; text-transform: uppercase; margin-bottom: 10px; opacity: 0.7; }
+    .o2 .headline { font-size: 26px; font-weight: 200; color: #fff; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .o2 .timer-num { font-size: 68px; font-weight: 100; color: #fff; letter-spacing: -3px; line-height: 1; }
+    .o2 .timer-lbl { font-size: 9px; font-weight: 300; color: #A78BFA; letter-spacing: 4px; margin-top: 10px; opacity: 0.6; }
+    .o2 .section { font-size: 9px; font-weight: 300; color: #A78BFA; letter-spacing: 5px; margin-top: 28px; opacity: 0.6; }
+
+    /* ══════════════════ OPTION 3 — Digital Clock (Monospace) ══════════════════ */
+    .o3 .eyebrow { font-family: 'Menlo','Courier New',monospace; font-size: 10px; font-weight: 400; color: #6B7280; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+    .o3 .headline { font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.2px; margin-bottom: 12px; }
+    .o3 .timer-num { font-family: 'Menlo','Courier New',monospace; font-size: 56px; font-weight: 700; color: #fff; letter-spacing: -1px; line-height: 1; }
+    .o3 .timer-lbl { font-family: 'Menlo','Courier New',monospace; font-size: 9px; font-weight: 400; color: #6B7280; letter-spacing: 3px; margin-top: 10px; }
+    .o3 .section { font-family: 'Menlo','Courier New',monospace; font-size: 9px; font-weight: 400; color: #6B7280; letter-spacing: 3px; margin-top: 28px; }
+
+    /* ══════════════════ OPTION 4 — Editorial Serif-ish ══════════════════ */
+    .o4 .eyebrow { font-family: Georgia, 'Times New Roman', serif; font-size: 11px; font-weight: 400; font-style: italic; color: #A78BFA; letter-spacing: 0.5px; margin-bottom: 6px; opacity: 0.8; }
+    .o4 .headline { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 400; color: #fff; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .o4 .timer-num { font-family: Georgia, 'Times New Roman', serif; font-size: 64px; font-weight: 400; color: #fff; letter-spacing: -2px; line-height: 1; }
+    .o4 .timer-lbl { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 11px; font-weight: 400; color: #6B7280; letter-spacing: 1px; margin-top: 10px; }
+    .o4 .section { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 11px; font-weight: 400; color: #6B7280; letter-spacing: 1px; margin-top: 28px; }
+
+    /* ══════════════════ OPTION 5 — Condensed Bold ══════════════════ */
+    .o5 .eyebrow { font-size: 10px; font-weight: 800; color: #A78BFA; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 6px; }
+    .o5 .headline { font-size: 28px; font-weight: 900; color: #fff; letter-spacing: -1px; text-transform: uppercase; margin-bottom: 12px; }
+    .o5 .timer-num { font-size: 72px; font-weight: 900; color: #fff; letter-spacing: -4px; line-height: 1; }
+    .o5 .timer-lbl { font-size: 9px; font-weight: 800; color: #6B7280; letter-spacing: 3px; margin-top: 10px; }
+    .o5 .section { font-size: 9px; font-weight: 800; color: #6B7280; letter-spacing: 3px; margin-top: 28px; }
+
+    /* ══════════════════ OPTION 6 — Soft Rounded ══════════════════ */
+    .o6 { }
+    .o6 .eyebrow { font-family: system-ui, -apple-system, sans-serif; font-size: 11px; font-weight: 600; color: #A78BFA; letter-spacing: 1px; margin-bottom: 8px; opacity: 0.9; }
+    .o6 .headline { font-family: system-ui, -apple-system, sans-serif; font-size: 26px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .o6 .timer-num { font-family: system-ui, -apple-system, sans-serif; font-size: 62px; font-weight: 700; color: #fff; letter-spacing: -2.5px; line-height: 1; }
+    .o6 .timer-lbl { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 600; color: #6B7280; letter-spacing: 1px; margin-top: 10px; }
+    .o6 .section { font-family: system-ui, -apple-system, sans-serif; font-size: 10px; font-weight: 600; color: #6B7280; letter-spacing: 1px; margin-top: 28px; }
+
+    /* ══════════════════ OPTION 7 — Hairline Minimal ══════════════════ */
+    .o7 .eyebrow { font-size: 9px; font-weight: 400; color: rgba(167,139,250,0.5); letter-spacing: 8px; text-transform: uppercase; margin-bottom: 14px; }
+    .o7 .headline { font-size: 32px; font-weight: 100; color: #fff; letter-spacing: -1px; margin-bottom: 12px; }
+    .o7 .timer-num { font-size: 80px; font-weight: 100; color: #fff; letter-spacing: -5px; line-height: 0.95; }
+    .o7 .timer-lbl { font-size: 8px; font-weight: 400; color: rgba(255,255,255,0.3); letter-spacing: 6px; margin-top: 16px; }
+    .o7 .section { font-size: 8px; font-weight: 400; color: rgba(255,255,255,0.3); letter-spacing: 6px; margin-top: 28px; }
+
+    /* ══════════════════ OPTION 8 — Mixed Weight Editorial ══════════════════ */
+    .o8 .eyebrow { font-size: 10px; font-weight: 600; color: #A78BFA; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px; }
+    .o8 .headline { font-size: 28px; color: #fff; letter-spacing: -0.5px; margin-bottom: 12px; }
+    .o8 .headline .thin { font-weight: 200; }
+    .o8 .headline .bold { font-weight: 700; }
+    .o8 .timer-num { font-size: 64px; color: #fff; letter-spacing: -3px; line-height: 1; }
+    .o8 .timer-num .thin { font-weight: 200; }
+    .o8 .timer-num .bold { font-weight: 700; }
+    .o8 .timer-lbl { font-size: 9px; font-weight: 400; color: #6B7280; letter-spacing: 4px; margin-top: 10px; }
+    .o8 .section { font-size: 9px; font-weight: 400; color: #6B7280; letter-spacing: 4px; margin-top: 28px; }
+
+  </style>
+</head>
+<body>
+  <h1>Zen Sanctuary Typography</h1>
+  <p class="subtitle">Eyebrow · Headline · Timer · Labels</p>
+
+  <div class="grid">
+
+    <div class="option o1">
+      <span class="option-tag">1 — Current (Bold Sans)</span>
+      <div class="eyebrow">ZEN SANCTUARY</div>
+      <div class="headline">Enter Deep Focus</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">REMAINING</div>
+      </div>
+      <div class="section">SET DURATION</div>
+    </div>
+
+    <div class="option o2">
+      <span class="option-tag">2 — Meditation Light</span>
+      <div class="eyebrow">ZEN SANCTUARY</div>
+      <div class="headline">Enter Deep Focus</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">REMAINING</div>
+      </div>
+      <div class="section">SET DURATION</div>
+    </div>
+
+    <div class="option o3">
+      <span class="option-tag">3 — Digital Monospace</span>
+      <div class="eyebrow">ZEN_SANCTUARY</div>
+      <div class="headline">Enter Deep Focus</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">REMAINING</div>
+      </div>
+      <div class="section">SET_DURATION</div>
+    </div>
+
+    <div class="option o4">
+      <span class="option-tag">4 — Editorial Serif</span>
+      <div class="eyebrow">zen sanctuary</div>
+      <div class="headline">Enter Deep Focus</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">remaining</div>
+      </div>
+      <div class="section">set duration</div>
+    </div>
+
+    <div class="option o5">
+      <span class="option-tag">5 — Condensed Bold</span>
+      <div class="eyebrow">ZEN SANCTUARY</div>
+      <div class="headline">ENTER DEEP FOCUS</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">REMAINING</div>
+      </div>
+      <div class="section">SET DURATION</div>
+    </div>
+
+    <div class="option o6">
+      <span class="option-tag">6 — Soft Rounded</span>
+      <div class="eyebrow">Zen Sanctuary</div>
+      <div class="headline">Enter Deep Focus</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">Remaining</div>
+      </div>
+      <div class="section">Set duration</div>
+    </div>
+
+    <div class="option o7">
+      <span class="option-tag">7 — Hairline Minimal</span>
+      <div class="eyebrow">ZEN SANCTUARY</div>
+      <div class="headline">Enter Deep Focus</div>
+      <div class="timer-ring">
+        <div class="timer-num">30:00</div>
+        <div class="timer-lbl">REMAINING</div>
+      </div>
+      <div class="section">SET DURATION</div>
+    </div>
+
+    <div class="option o8">
+      <span class="option-tag">8 — Mixed Weight</span>
+      <div class="eyebrow">ZEN SANCTUARY</div>
+      <div class="headline"><span class="thin">Enter </span><span class="bold">Deep Focus</span></div>
+      <div class="timer-ring">
+        <div class="timer-num"><span class="thin">30</span><span class="bold">:00</span></div>
+        <div class="timer-lbl">REMAINING</div>
+      </div>
+      <div class="section">SET DURATION</div>
+    </div>
+
+  </div>
+</body>
+</html>
